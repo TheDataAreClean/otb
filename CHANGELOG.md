@@ -6,6 +6,8 @@ Version bump policy: MAJOR = complete visual redesign or change in site concept;
 
 ## UNRELEASED
 
+- chore: `scripts/release-notes.sh` prints a version's changelog block, so every GitHub release uses the same notes
+
 ## 2026-12-08 (v2.1.0)
 
 Brand assets, reworded categories, generated social images, and a code-review cleanup.
