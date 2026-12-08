@@ -134,9 +134,73 @@
 					"title": "About",
 					"content": [
 						{
+							"_type": "block",
+							"_key": "about-3",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "about-1",
+									"text": "Outside the Boxplot",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "about-2",
+									"text": " is a digital garden for thinking out loud about data communication.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "about-5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "about-4",
+									"text": "I work at the intersection of data and storytelling — helping people understand what numbers mean, why it matters, and how to make that meaning legible to others. That means a lot of time thinking about charts, words, structure, and the gap between insight and communication.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "about-7",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "about-6",
+									"text": "This site is where I work through those thoughts. The categories signal what kind of thinking each post represents:",
+									"marks": []
+								}
+							]
+						},
+						{
 							"_type": "htmlBlock",
-							"_key": "about-html",
-							"html": "<p><em>Outside the Boxplot</em> is a digital garden for thinking out loud about data communication.</p>\n<p>I work at the intersection of data and storytelling — helping people understand what numbers mean, why it matters, and how to make that meaning legible to others. That means a lot of time thinking about charts, words, structure, and the gap between insight and communication.</p>\n<p>This site is where I work through those thoughts. The categories signal what kind of thinking each post represents:</p>\n<figure class=\"anatomy-figure\" aria-label=\"Box plot anatomy showing the four post types\"><img src=\"/images/anatomy-figure.svg\" alt=\"Box plot diagram labelling the four post categories: Median (finished essays), Box (dense analysis), Whisker (recommendations), and Outlier (rough ideas)\" width=\"520\" height=\"230\"></figure><p>No comments, no analytics I&#39;ll ever check, no strategy. Just a place to think.</p>\n"
+							"_key": "about-8",
+							"html": "<figure class=\"anatomy-figure\" aria-label=\"Box plot anatomy showing the four post types\"><img src=\"/images/anatomy-figure.svg\" alt=\"Box plot diagram labelling the four post categories: Median (finished essays), Box (dense analysis), Whisker (recommendations), and Outlier (rough ideas)\" width=\"520\" height=\"230\"></figure>"
+						},
+						{
+							"_type": "block",
+							"_key": "about-10",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "about-9",
+									"text": "No comments, no analytics I'll ever check, no strategy. Just a place to think.",
+									"marks": []
+								}
+							]
 						}
 					]
 				}
@@ -149,9 +213,1445 @@
 					"title": "Reference",
 					"content": [
 						{
+							"_type": "block",
+							"_key": "reference-2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-1",
+									"text": "This document exists to show every formatting element this site can render. Everything here is ordinary editor content (text, headings, lists, quotes, code, a table, an image and dividers), so this page can be edited like any other. Only callouts and margin notes are HTML blocks, noted below. It is a reference and a test. The content is real where it can be; instrumental where it must be.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-4",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-3",
+									"text": "Inline text",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-16",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-5",
+									"text": "Running prose can include ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-6",
+									"text": "bold text",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-7",
+									"text": " for emphasis, ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-8",
+									"text": "italic text",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-9",
+									"text": " for titles and stress, and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-10",
+									"text": "strikethrough",
+									"marks": [
+										"strike-through"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-11",
+									"text": " for corrections or retractions. These can combine: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-12",
+									"text": "bold italic",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-13",
+									"text": " works, as does ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-14",
+									"text": "struck italic",
+									"marks": [
+										"em",
+										"strike-through"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-15",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-20",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-17",
+									"text": "Inline ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-18",
+									"text": "code",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-19",
+									"text": " renders in a monospace font with a faint background. It is for short technical terms, variable names, filenames — things that need to be distinguished from prose.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-28",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "reference-22",
+									"href": "https://www.example.com/"
+								},
+								{
+									"_type": "link",
+									"_key": "reference-25",
+									"href": "/about/"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-21",
+									"text": "Links come in two kinds. ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-23",
+									"text": "External links",
+									"marks": [
+										"reference-22"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-24",
+									"text": " point away from this site. ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-26",
+									"text": "Internal links",
+									"marks": [
+										"reference-25"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-27",
+									"text": " navigate within it. Both are underlined and use the accent green, darkening on hover.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-30",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-29",
+									"text": "Typographic characters are written as typed: use “curly quotes”, it’s, an en dash – or an em dash —, and an ellipsis… directly. Nothing converts straight quotes or double hyphens for you.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "break",
+							"_key": "reference-31",
+							"style": "line"
+						},
+						{
+							"_type": "block",
+							"_key": "reference-33",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-32",
+									"text": "Headings",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-35",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-34",
+									"text": "Headings step down from h2 to h4, each a little smaller and staying close to body size and weight. Structure is in the spacing and in the words themselves as much as in visual hierarchy. This is a deliberate choice.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-37",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-36",
+									"text": "Third-level heading",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-41",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-38",
+									"text": "A third-level heading, introduced by ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-39",
+									"text": "###",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-40",
+									"text": ". Used for subsections within a section.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-43",
+							"style": "h4",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-42",
+									"text": "Fourth-level heading",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-47",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-44",
+									"text": "A fourth-level heading, ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-45",
+									"text": "####",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-46",
+									"text": ". Use sparingly — if you need four levels of hierarchy in a single document, the document may need restructuring.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "break",
+							"_key": "reference-48",
+							"style": "line"
+						},
+						{
+							"_type": "block",
+							"_key": "reference-50",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-49",
+									"text": "Lists",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-52",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-51",
+									"text": "An unordered list:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-54",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-53",
+									"text": "The first item, which establishes the pattern",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "reference-56",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-55",
+									"text": "A second item, continuing it",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "reference-58",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-57",
+									"text": "A third item, closing the set",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "reference-60",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-59",
+									"text": "A nested item, indented one level",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 2
+						},
+						{
+							"_type": "block",
+							"_key": "reference-62",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-61",
+									"text": "Another nested item at the same level",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 2
+						},
+						{
+							"_type": "block",
+							"_key": "reference-64",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-63",
+									"text": "Nested two levels deep, which is usually too deep",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 3
+						},
+						{
+							"_type": "block",
+							"_key": "reference-66",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-65",
+									"text": "An ordered list:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-68",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-67",
+									"text": "The first step, which must come first",
+									"marks": []
+								}
+							],
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "reference-70",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-69",
+									"text": "The second step, which follows from it",
+									"marks": []
+								}
+							],
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "reference-72",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-71",
+									"text": "The third step, which completes the sequence",
+									"marks": []
+								}
+							],
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "reference-74",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-73",
+									"text": "A sub-step within the third step",
+									"marks": []
+								}
+							],
+							"listItem": "number",
+							"level": 2
+						},
+						{
+							"_type": "block",
+							"_key": "reference-76",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-75",
+									"text": "Another sub-step",
+									"marks": []
+								}
+							],
+							"listItem": "number",
+							"level": 2
+						},
+						{
+							"_type": "block",
+							"_key": "reference-78",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-77",
+									"text": "A list where items are full sentences should end each sentence with a full stop. A list where items are fragments should not. Mixing the two in a single list is the most common list error.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "break",
+							"_key": "reference-79",
+							"style": "line"
+						},
+						{
+							"_type": "block",
+							"_key": "reference-81",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-80",
+									"text": "Blockquote",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-83",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-82",
+									"text": "A blockquote is for quotation — text that originates elsewhere. It is indented, in italic, with a faint left border. The source, if needed, follows as a regular paragraph.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-85",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-84",
+									"text": "The test of a first-rate intelligence is the ability to hold two opposed ideas in mind at the same time and still retain the ability to function.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-89",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-86",
+									"text": "F. Scott Fitzgerald, ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-87",
+									"text": "The Crack-Up",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-88",
+									"text": ", 1936.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "break",
+							"_key": "reference-90",
+							"style": "line"
+						},
+						{
+							"_type": "block",
+							"_key": "reference-92",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-91",
+									"text": "Code block",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-94",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-93",
+									"text": "A fenced code block, with syntax annotation:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "code",
+							"_key": "reference-95",
+							"language": "json",
+							"code": "{\n  \"title\": \"A complete formatting reference\",\n  \"date\": \"2026-03-26\",\n  \"tags\": [\"meta\", \"design\"]\n}"
+						},
+						{
+							"_type": "block",
+							"_key": "reference-97",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-96",
+									"text": "A shell example:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "code",
+							"_key": "reference-98",
+							"language": "bash",
+							"code": "npm start\n# → Server at http://localhost:8080"
+						},
+						{
+							"_type": "block",
+							"_key": "reference-100",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-99",
+									"text": "Code blocks scroll horizontally if the content is wider than the page. They do not wrap.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "break",
+							"_key": "reference-101",
+							"style": "line"
+						},
+						{
+							"_type": "block",
+							"_key": "reference-103",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-102",
+									"text": "Table",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-105",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-104",
+									"text": "Tables use the standard pipe syntax. Column alignment is set with colons in the separator row.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "table",
+							"_key": "reference-106",
+							"hasHeaderRow": true,
+							"rows": [
+								{
+									"_type": "tableRow",
+									"_key": "reference-107",
+									"cells": [
+										{
+											"_type": "tableCell",
+											"_key": "reference-109",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-108",
+													"text": "Element",
+													"marks": []
+												}
+											],
+											"markDefs": [],
+											"isHeader": true
+										},
+										{
+											"_type": "tableCell",
+											"_key": "reference-111",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-110",
+													"text": "Markdown",
+													"marks": []
+												}
+											],
+											"markDefs": [],
+											"isHeader": true
+										},
+										{
+											"_type": "tableCell",
+											"_key": "reference-113",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-112",
+													"text": "Renders as",
+													"marks": []
+												}
+											],
+											"markDefs": [],
+											"isHeader": true
+										}
+									]
+								},
+								{
+									"_type": "tableRow",
+									"_key": "reference-114",
+									"cells": [
+										{
+											"_type": "tableCell",
+											"_key": "reference-116",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-115",
+													"text": "Bold",
+													"marks": []
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "reference-118",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-117",
+													"text": "**text**",
+													"marks": [
+														"code"
+													]
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "reference-120",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-119",
+													"text": "text",
+													"marks": [
+														"strong"
+													]
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										}
+									]
+								},
+								{
+									"_type": "tableRow",
+									"_key": "reference-121",
+									"cells": [
+										{
+											"_type": "tableCell",
+											"_key": "reference-123",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-122",
+													"text": "Italic",
+													"marks": []
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "reference-125",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-124",
+													"text": "*text*",
+													"marks": [
+														"code"
+													]
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "reference-127",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-126",
+													"text": "text",
+													"marks": [
+														"em"
+													]
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										}
+									]
+								},
+								{
+									"_type": "tableRow",
+									"_key": "reference-128",
+									"cells": [
+										{
+											"_type": "tableCell",
+											"_key": "reference-130",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-129",
+													"text": "Strikethrough",
+													"marks": []
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "reference-132",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-131",
+													"text": "~~text~~",
+													"marks": [
+														"code"
+													]
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "reference-134",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-133",
+													"text": "text",
+													"marks": [
+														"strike-through"
+													]
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										}
+									]
+								},
+								{
+									"_type": "tableRow",
+									"_key": "reference-135",
+									"cells": [
+										{
+											"_type": "tableCell",
+											"_key": "reference-137",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-136",
+													"text": "Inline code",
+													"marks": []
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "reference-139",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-138",
+													"text": "code",
+													"marks": [
+														"code"
+													]
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "reference-141",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-140",
+													"text": "code",
+													"marks": [
+														"code"
+													]
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										}
+									]
+								},
+								{
+									"_type": "tableRow",
+									"_key": "reference-142",
+									"cells": [
+										{
+											"_type": "tableCell",
+											"_key": "reference-144",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-143",
+													"text": "Horizontal rule",
+													"marks": []
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "reference-146",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-145",
+													"text": "---",
+													"marks": [
+														"code"
+													]
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "reference-148",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "reference-147",
+													"text": "a hand-drawn line",
+													"marks": []
+												}
+											],
+											"markDefs": [],
+											"isHeader": false
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-150",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-149",
+									"text": "Tables should be used for genuinely tabular data. If you find yourself merging cells or nesting tables, a list or prose is probably the right tool.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "break",
+							"_key": "reference-151",
+							"style": "line"
+						},
+						{
+							"_type": "block",
+							"_key": "reference-153",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-152",
+									"text": "Section break",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-157",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-154",
+									"text": "The hand-drawn line between each section of this page is a section break. It is for a change of subject or a pause in the writing, lighter than a heading. In the editor, insert a ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-155",
+									"text": "Divider",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-156",
+									"text": " block (line style).",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-159",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-158",
+									"text": "Each one is a slightly different stroke, taken from the same five that separate posts in a list.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "break",
+							"_key": "reference-160",
+							"style": "line"
+						},
+						{
+							"_type": "block",
+							"_key": "reference-162",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-161",
+									"text": "Image",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-164",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-163",
+									"text": "An image, constrained to the document width:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "reference-165",
+							"alt": "sample.svg",
+							"asset": {
+								"url": "/images/formatting-reference.svg"
+							}
+						},
+						{
+							"_type": "block",
+							"_key": "reference-167",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-166",
+									"text": "Images are block-level. They sit on their own line with vertical spacing above and below. They do not float. In the editor, an image block has a caption field.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "break",
+							"_key": "reference-168",
+							"style": "line"
+						},
+						{
+							"_type": "block",
+							"_key": "reference-170",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-169",
+									"text": "Callout",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-182",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-171",
+									"text": "A callout is an ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-172",
+									"text": "HTML block",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-173",
+									"text": " wrapping a ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-174",
+									"text": "div",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-175",
+									"text": " with the class ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-176",
+									"text": "callout callout--note",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-177",
+									"text": " or ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-178",
+									"text": "callout callout--warning",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-179",
+									"text": ". Set the block's rendering to ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-180",
+									"text": "Inline",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-181",
+									"text": " in its menu: inline blocks use the site's styles, while the default isolated frame does not.",
+									"marks": []
+								}
+							]
+						},
+						{
 							"_type": "htmlBlock",
-							"_key": "reference-html",
-							"html": "<p>This document exists to show every formatting element this site can render. The page itself is one HTML block; in the editor, the same elements are the toolbar and slash-menu blocks, with callouts, margin notes and the section break noted below. It is a reference and a test. The content is real where it can be; instrumental where it must be.</p>\n<h2>Inline text</h2>\n<p>Running prose can include <strong>bold text</strong> for emphasis, <em>italic text</em> for titles and stress, and <del>strikethrough</del> for corrections or retractions. These can combine: <strong><em>bold italic</em></strong> works, as does <em><del>struck italic</del></em>.</p>\n<p>Inline <code>code</code> renders in a monospace font with a faint background. It is for short technical terms, variable names, filenames — things that need to be distinguished from prose.</p>\n<p>Links come in two kinds. <a href=\"https://www.example.com/\">External links</a> point away from this site. <a href=\"/about/\">Internal links</a> navigate within it. Both are underlined and use the accent green, darkening on hover.</p>\n<p>Typographic characters are written as typed: use “curly quotes”, it’s, an en dash – or an em dash —, and an ellipsis… directly. Nothing converts straight quotes or double hyphens for you.</p>\n<hr>\n<h2>Headings</h2>\n<p>Headings step down from h2 to h4, each a little smaller and staying close to body size and weight. Structure is in the spacing and in the words themselves as much as in visual hierarchy. This is a deliberate choice.</p>\n<h3>Third-level heading</h3>\n<p>A third-level heading, introduced by <code>###</code>. Used for subsections within a section.</p>\n<h4>Fourth-level heading</h4>\n<p>A fourth-level heading, <code>####</code>. Use sparingly — if you need four levels of hierarchy in a single document, the document may need restructuring.</p>\n<hr>\n<h2>Lists</h2>\n<p>An unordered list:</p>\n<ul>\n<li>The first item, which establishes the pattern</li>\n<li>A second item, continuing it</li>\n<li>A third item, closing the set<ul>\n<li>A nested item, indented one level</li>\n<li>Another nested item at the same level<ul>\n<li>Nested two levels deep, which is usually too deep</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p>An ordered list:</p>\n<ol>\n<li>The first step, which must come first</li>\n<li>The second step, which follows from it</li>\n<li>The third step, which completes the sequence<ol>\n<li>A sub-step within the third step</li>\n<li>Another sub-step</li>\n</ol>\n</li>\n</ol>\n<p>A list where items are full sentences should end each sentence with a full stop. A list where items are fragments should not. Mixing the two in a single list is the most common list error.</p>\n<hr>\n<h2>Blockquote</h2>\n<p>A blockquote is for quotation — text that originates elsewhere. It is indented, in italic, with a faint left border. The source, if needed, follows as a regular paragraph.</p>\n<blockquote>\n<p>The test of a first-rate intelligence is the ability to hold two opposed ideas in mind at the same time and still retain the ability to function.</p>\n</blockquote>\n<p>F. Scott Fitzgerald, <em>The Crack-Up</em>, 1936.</p>\n<hr>\n<h2>Code block</h2>\n<p>A fenced code block, with syntax annotation:</p>\n<pre><code class=\"language-json\">{\n  &quot;title&quot;: &quot;A complete formatting reference&quot;,\n  &quot;date&quot;: &quot;2026-03-26&quot;,\n  &quot;tags&quot;: [&quot;meta&quot;, &quot;design&quot;]\n}\n</code></pre>\n<p>A shell example:</p>\n<pre><code class=\"language-bash\">npm start\n# → Server at http://localhost:8080\n</code></pre>\n<p>Code blocks scroll horizontally if the content is wider than the page. They do not wrap.</p>\n<hr>\n<h2>Table</h2>\n<p>Tables use the standard pipe syntax. Column alignment is set with colons in the separator row.</p>\n<table>\n<thead>\n<tr>\n<th>Element</th>\n<th>Markdown</th>\n<th>Renders as</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Bold</td>\n<td><code>**text**</code></td>\n<td><strong>text</strong></td>\n</tr>\n<tr>\n<td>Italic</td>\n<td><code>*text*</code></td>\n<td><em>text</em></td>\n</tr>\n<tr>\n<td>Strikethrough</td>\n<td><code>~~text~~</code></td>\n<td><del>text</del></td>\n</tr>\n<tr>\n<td>Inline code</td>\n<td><code>code</code></td>\n<td><code>code</code></td>\n</tr>\n<tr>\n<td>Horizontal rule</td>\n<td><code>---</code></td>\n<td>a hand-drawn line</td>\n</tr>\n</tbody></table>\n<p>Tables should be used for genuinely tabular data. If you find yourself merging cells or nesting tables, a list or prose is probably the right tool.</p>\n<hr>\n<h2>Section break</h2>\n<p>The hand-drawn line between each section of this page is a section break. It is for a change of subject or a pause in the writing, lighter than a heading. In the editor, insert a <strong>Divider</strong> block (line style); in an HTML block, a bare <code>&lt;hr&gt;</code> draws one.</p>\n<p>***` on a line of its own draws one.</p>\n<p>Each one is a slightly different stroke, taken from the same five that separate posts in a list.</p>\n<hr>\n<h2>Image</h2>\n<p>An image, constrained to the document width:</p>\n<p><img src=\"/images/formatting-reference.svg\" alt=\"sample.svg\"></p>\n<p>Images are block-level. They sit on their own line with vertical spacing above and below. They do not float. In the editor, an image block has a caption field.</p>\n<hr>\n<h2>Callout</h2>\n<p>A callout is an <strong>HTML block</strong> wrapping a <code>div</code> with the class <code>callout callout--note</code> or <code>callout callout--warning</code>.</p>\n<div class=\"callout callout--note\"><p>A note callout. Use this for asides, clarifications, or additional context that is useful but not essential to the main argument. It has a faint yellow background.</p></div><div class=\"callout callout--warning\"><p>A warning callout. Use this for things the reader should be careful about — exceptions, caveats, known failure modes. It has a faint orange background.</p></div><hr>\n<h2>Margin note</h2>\n<p>A margin note is an <strong>HTML block</strong> holding an <code>aside</code> with the class <code>margin-note</code>, placed directly above the paragraph it belongs to. Add <code>data-anchor=&quot;phrase&quot;</code> to highlight that phrase in the paragraph.</p>\n<aside class=\"margin-note\" data-anchor=\"the words it is about\"><p>This one names its phrase, so only those words are highlighted.</p></aside><p>A margin note sits in the margin beside the paragraph it belongs to, with the words it is about highlighted. On a narrow screen the same note becomes a tinted box in the flow of the text, just above that paragraph. Without JavaScript the highlight is missing, but the note is still there.</p>\n<aside class=\"margin-note\"><p>This one names no phrase, so it sits beside the whole paragraph that follows.</p></aside><p>The paragraph that hosts a margin note should be self-contained — readable without the note. The note adds, it does not complete.</p>\n"
+							"_key": "reference-183",
+							"html": "<div class=\"callout callout--note\"><p>A note callout. Use this for asides, clarifications, or additional context that is useful but not essential to the main argument. It has a faint yellow background.</p></div>"
+						},
+						{
+							"_type": "htmlBlock",
+							"_key": "reference-184",
+							"html": "<div class=\"callout callout--warning\"><p>A warning callout. Use this for things the reader should be careful about — exceptions, caveats, known failure modes. It has a faint orange background.</p></div>"
+						},
+						{
+							"_type": "break",
+							"_key": "reference-185",
+							"style": "line"
+						},
+						{
+							"_type": "block",
+							"_key": "reference-187",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-186",
+									"text": "Margin note",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "reference-199",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-188",
+									"text": "A margin note is an ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-189",
+									"text": "HTML block",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-190",
+									"text": " holding an ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-191",
+									"text": "aside",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-192",
+									"text": " with the class ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-193",
+									"text": "margin-note",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-194",
+									"text": ", placed directly above the paragraph it belongs to, with its rendering set to ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-195",
+									"text": "Inline",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-196",
+									"text": ". Add ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "reference-197",
+									"text": "data-anchor=\"phrase\"",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "reference-198",
+									"text": " to highlight that phrase in the paragraph.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "htmlBlock",
+							"_key": "reference-200",
+							"html": "<aside class=\"margin-note\" data-anchor=\"the words it is about\"><p>This one names its phrase, so only those words are highlighted.</p></aside>"
+						},
+						{
+							"_type": "block",
+							"_key": "reference-202",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-201",
+									"text": "A margin note sits in the margin beside the paragraph it belongs to, with the words it is about highlighted. On a narrow screen the same note becomes a tinted box in the flow of the text, just above that paragraph. Without JavaScript the highlight is missing, but the note is still there.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "htmlBlock",
+							"_key": "reference-203",
+							"html": "<aside class=\"margin-note\"><p>This one names no phrase, so it sits beside the whole paragraph that follows.</p></aside>"
+						},
+						{
+							"_type": "block",
+							"_key": "reference-205",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "reference-204",
+									"text": "The paragraph that hosts a margin note should be self-contained — readable without the note. The note adds, it does not complete.",
+									"marks": []
+								}
+							]
 						}
 					]
 				}

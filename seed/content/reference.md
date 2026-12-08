@@ -1,4 +1,4 @@
-This document exists to show every formatting element this site can render. The page itself is one HTML block; in the editor, the same elements are the toolbar and slash-menu blocks, with callouts, margin notes and the section break noted below. It is a reference and a test. The content is real where it can be; instrumental where it must be.
+This document exists to show every formatting element this site can render. Everything here is ordinary editor content (text, headings, lists, quotes, code, a table, an image and dividers), so this page can be edited like any other. Only callouts and margin notes are HTML blocks, noted below. It is a reference and a test. The content is real where it can be; instrumental where it must be.
 
 ## Inline text
 
@@ -100,9 +100,7 @@ Tables should be used for genuinely tabular data. If you find yourself merging c
 
 ## Section break
 
-The hand-drawn line between each section of this page is a section break. It is for a change of subject or a pause in the writing, lighter than a heading. In the editor, insert a **Divider** block (line style); in an HTML block, a bare `<hr>` draws one.
-
-***` on a line of its own draws one.
+The hand-drawn line between each section of this page is a section break. It is for a change of subject or a pause in the writing, lighter than a heading. In the editor, insert a **Divider** block (line style).
 
 Each one is a slightly different stroke, taken from the same five that separate posts in a list.
 
@@ -120,7 +118,7 @@ Images are block-level. They sit on their own line with vertical spacing above a
 
 ## Callout
 
-A callout is an **HTML block** wrapping a `div` with the class `callout callout--note` or `callout callout--warning`.
+A callout is an **HTML block** wrapping a `div` with the class `callout callout--note` or `callout callout--warning`. Set the block's rendering to **Inline** in its menu: inline blocks use the site's styles, while the default isolated frame does not.
 
 <div class="callout callout--note"><p>A note callout. Use this for asides, clarifications, or additional context that is useful but not essential to the main argument. It has a faint yellow background.</p></div>
 
@@ -130,7 +128,7 @@ A callout is an **HTML block** wrapping a `div` with the class `callout callout-
 
 ## Margin note
 
-A margin note is an **HTML block** holding an `aside` with the class `margin-note`, placed directly above the paragraph it belongs to. Add `data-anchor="phrase"` to highlight that phrase in the paragraph.
+A margin note is an **HTML block** holding an `aside` with the class `margin-note`, placed directly above the paragraph it belongs to, with its rendering set to **Inline**. Add `data-anchor="phrase"` to highlight that phrase in the paragraph.
 
 <aside class="margin-note" data-anchor="the words it is about"><p>This one names its phrase, so only those words are highlighted.</p></aside>
 

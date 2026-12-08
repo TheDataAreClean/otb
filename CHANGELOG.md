@@ -12,6 +12,7 @@ Moves the site from Eleventy on GitHub Pages to EmDash on Cloudflare (Workers, D
 - feat: seed with the Posts and Pages collections, four categories, menu, and the About and Reference pages
 - feat: RSS 2.0 at `/rss.xml` with full post text (`content:encoded`), categories, and a `lastBuildDate` that follows the newest post; `/feed.xml` (the old Atom address) redirects to it; `/sitemap.xml` and `/robots.txt` from EmDash
 - change: EmDash 1.7.1; the Worker entry uses `EmDashWorker`; `EMDASH_SITE_URL` pinned in `wrangler.jsonc`
+- change: About and Reference pages are native editor blocks (not one HTML block), so every page is editable as text in the admin; only callouts and margin notes stay HTML blocks, set to Inline
 - feat: `wrangler.jsonc`, `DEPLOY.md`, and a GitHub Action that deploys to Cloudflare
 - change: posts live at `/posts/{slug}/` (was `/posts/{category}/{slug}/`); no posts existed yet
 - feat: `/admin` redirects to the EmDash admin at `/_emdash/admin`

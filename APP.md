@@ -41,6 +41,8 @@ scripts/build-seed.mjs  Builds seed.json
 
 HTML blocks are sanitized by EmDash (`div`, `aside`, `class`, `data-*` are allowed).
 
+In the editor, set a callout or margin-note HTML block to **Inline** rendering (the default isolated frame ignores site CSS). The About and Reference pages are seeded as native blocks (headings, lists, table, quote, code, image, dividers), so all their text is editable.
+
 ## Dropped in v2.0.0
 
 Eleventy, GitHub Pages, Sveltia CMS, generated OG/icon images, the Atom feed (now RSS 2.0), heading anchors, footnotes.
