@@ -8,6 +8,28 @@ Version bump policy: MAJOR = complete visual redesign or change in site concept;
 
 ---
 
+## 2026-12-08 (v2.0.0)
+
+Moves the site from Eleventy on GitHub Pages to EmDash on Cloudflare (Workers, D1, R2).
+
+- feat: Astro/EmDash site with the same design: home list and category filter, post and page templates, category badges, hand-drawn dividers and section break, callouts and margin notes
+- feat: seed with the Posts and Pages collections, four categories, menu, and the About and Reference pages
+- feat: RSS 2.0 at `/rss.xml` with full post text (`content:encoded`), categories, and a `lastBuildDate` that follows the newest post; `/feed.xml` (the old Atom address) redirects to it; `/sitemap.xml` and `/robots.txt` from EmDash
+- fix: tables now appear in the RSS full text (they were dropped)
+- change: EmDash 1.7.1; the Worker entry uses `EmDashWorker`; `EMDASH_SITE_URL` pinned in `wrangler.jsonc`
+- change: About and Reference pages are native editor blocks (not one HTML block), so every page is editable as text in the admin; only callouts and margin notes stay HTML blocks, set to Inline
+- fix: every page now has a canonical URL and `og:url` (home and category pages had none); `robots` follows the SEO panel's noindex flag, and the Reference page is flagged there so the sitemap drops it
+- feat: `wrangler.jsonc`, `DEPLOY.md`, and a GitHub Action that deploys to Cloudflare
+- change: posts live at `/posts/{slug}/` (was `/posts/{category}/{slug}/`); no posts existed yet
+- feat: `/admin` redirects to the EmDash admin at `/_emdash/admin`
+- feat: `/style/` ported, still read from `styles.css`'s `:root` block at build time
+- fix: the home and category pages had no `h1`; added (visually hidden on home), plus a skip-to-content link
+- fix: two contrast notes in the design tokens were wrong (`--color-text` is ~16.7:1; `--color-accent-border` is ~2.6:1, decorative only)
+- change: the `theme-color` meta tag is read from the `--color-accent` token instead of a hardcoded hex
+- remove: Eleventy, GitHub Pages deploy, Sveltia CMS, image generation, Atom feed, heading anchors, footnotes
+
+---
+
 ## 2026-09-20 (v1.3.0)
 
 Brings the `/reference/` and `/style/` pages and the CMS editor in line with musings, adapted to this site's own design — plus heading anchors, phrase-highlighted margin notes, a hand-drawn section break, drafts and slug overrides, and fixes so shortcodes work inside posts and the Atom feed renders correctly.
