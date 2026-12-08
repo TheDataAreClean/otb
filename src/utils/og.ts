@@ -3,7 +3,7 @@
 // self-hosted IBM Plex woff files in public/fonts.
 import { ImageResponse } from "@cf-wasm/og/workerd";
 import logoSvg from "../../public/images/logo.svg?raw";
-import { categoryBySlug, DIVIDERS } from "./categories";
+import { categoryBySlug, DIVIDERS, ICONS } from "./categories";
 import { color } from "./tokens";
 
 export const OG_FALLBACK = "/images/og-default.png";
@@ -36,14 +36,6 @@ const loadFont = (origin: string, file: string) => {
 		fontCache.set(file, p);
 	}
 	return p;
-};
-
-// Box-plot icons, as in Badge.astro (48x24 here, 20x10 there)
-const ICONS: Record<string, string> = {
-	median: `<rect x="2" y="1" width="16" height="8" stroke="C" stroke-width="1.5" fill="none"/><line x1="10" y1="1" x2="10" y2="9" stroke="C" stroke-width="1.5"/>`,
-	box: `<rect x="2" y="1" width="16" height="8" fill="C" opacity="0.35"/><rect x="2" y="1" width="16" height="8" fill="none" stroke="C" stroke-width="1.5"/>`,
-	whisker: `<line x1="1" y1="5" x2="5" y2="5" stroke="C" stroke-width="1.5"/><line x1="1" y1="3" x2="1" y2="7" stroke="C" stroke-width="1.5"/><rect x="5" y="1" width="10" height="8" stroke="C" stroke-width="1.5" fill="none"/><line x1="15" y1="5" x2="19" y2="5" stroke="C" stroke-width="1.5"/><line x1="19" y1="3" x2="19" y2="7" stroke="C" stroke-width="1.5"/>`,
-	outlier: `<line x1="1" y1="5" x2="13" y2="5" stroke="C" stroke-width="1.5"/><line x1="1" y1="3" x2="1" y2="7" stroke="C" stroke-width="1.5"/><circle cx="17" cy="5" r="2.5" fill="C"/>`,
 };
 
 const svgUri = (svg: string) => `data:image/svg+xml;base64,${btoa(svg)}`;
@@ -125,7 +117,7 @@ export async function renderOg(card: OgCard, origin: string): Promise<Response> 
 					el("img", { marginRight: 8 }, undefined, {
 						width: 48,
 						height: 24,
-						src: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="24" viewBox="0 0 20 10" color="${accentDark}">${ICONS[cat.slug].replaceAll('"C"', `"${accentDark}"`)}</svg>`),
+						src: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="24" viewBox="0 0 20 10" color="${accentDark}">${ICONS[cat.slug].replaceAll("currentColor", accentDark)}</svg>`),
 					}),
 					el("div", {}, cat.name),
 				],

@@ -12,13 +12,15 @@ src/live.config.ts      EmDash content loader
 src/layouts/Base.astro  HTML shell: head, nav, footer
 src/pages/              admin (redirect), index, category/[slug], posts/[slug], [slug] (pages), style, rss.xml, feed.xml (redirect), 404
 src/components/         Badge, FilterNav, PostList, Break, Body
-src/utils/categories.ts The four categories, dividers, date format
+src/utils/categories.ts The four categories, their icons, dividers, site title, date format
+src/utils/seo.ts        Head tags for a post or page (wraps getSeoMeta)
+src/utils/escape.ts     One XML/HTML escaper, for the feed
 src/utils/feed.ts       Portable Text → HTML for the RSS feed
 src/utils/tokens.ts     Parses styles.css :root at build time → /style/
 src/styles/styles.css   All styles; tokens in the first :root block
-public/                 Favicon, icons, manifest, images, js/margin-notes.js
+public/                 Favicon, icons, manifest, images, js/margin-notes.js, _headers (cache rules)
 src/utils/og.ts          Social image template (satori + resvg-wasm); routes in src/pages/og/
-public/fonts/           IBM Plex woff files the social images are drawn with
+public/fonts/           Self-hosted IBM Plex: woff2 for the site (@font-face in styles.css), woff for the social images
 brand/                  Upload-ready icons and social images (not served; see brand/README.md)
 seed/                   base.json + content/*.md → seed.json (first setup only)
 scripts/build-seed.mjs  Builds seed.json
@@ -30,7 +32,7 @@ scripts/build-seed.mjs  Builds seed.json
 
 ## Categories
 
-`median`, `box`, `whisker`, `outlier` are terms of the `category` taxonomy (a post's first term). Defined in three places that must agree: `seed/base.json`, `src/utils/categories.ts` (names, descriptions, browse labels) and `src/components/Badge.astro` (icons).
+`median`, `box`, `whisker`, `outlier` are terms of the `category` taxonomy (a post's first term). Defined in two places that must agree: `seed/base.json` and `src/utils/categories.ts` (names, descriptions, browse labels, icons). Badges and social images both read the icons from `categories.ts`.
 
 ## Content features
 

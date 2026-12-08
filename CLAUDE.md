@@ -12,18 +12,18 @@ Operating manual for Claude. Architecture: [APP.md](APP.md). Commands: [COMMANDS
 
 - **Seed runs once.** `seed/seed.json` is applied by the first-run wizard only. Editing it changes nothing on the live site; use the admin (or add a migration of your own).
 - **`seed/seed.json` is generated** — edit `seed/base.json` or `seed/content/*.md`, then `npm run seed`.
-- **Categories** live in `seed/base.json`, `src/utils/categories.ts` and `src/components/Badge.astro`. Change all together.
+- **Categories** live in `seed/base.json` and `src/utils/categories.ts` (names, descriptions, icons). Change both together.
 - **Never change `wrangler.jsonc` names** (D1, R2) after the first deploy; that points the site at a new empty database.
 - **Tokens live in the first `:root` block** of `src/styles/styles.css`. Hex values belong there only. `/style/` parses that block and fails the build on any line that isn't `--name: value; /* note */` or a `/* — Group — */` comment.
 - **Callouts, margin notes** are HTML blocks; the **section break** is the `break` block overridden in `Break.astro`. HTML is sanitized — stick to `div`, `aside`, `class`, `data-*`.
 - **Passkeys are tied to the address they were created on.** `EMDASH_SITE_URL` in `wrangler.jsonc` pins the real domain; never set up or sign in on the `workers.dev` address.
 - **Setup sets `site:staging`**, which adds `noindex` everywhere until it is switched off in the admin.
 - **Never commit** `.env`, `.dev.vars`, `data.db` or Cloudflare tokens.
-- The sandboxed build can't reach Google Fonts; a `Noto Sans` font warning there is harmless.
+- The sandboxed build prints a `Noto Sans` font-provider warning (it can't reach the network); it is harmless. The site itself loads no third-party fonts.
 
 ## Review triggers
 
-- New page template → one `h1`, and it goes through `Base.astro` so canonical, robots and the skip link come with it. New category → the three places above (the social image picks it up from `categories.ts`; add its icon in `src/utils/og.ts` too). New npm script → COMMANDS.md. New content feature → APP.md. New feature → CHANGELOG.md UNRELEASED. URL changes → APP.md.
+- New page template → one `h1`, and it goes through `Base.astro` so canonical, robots and the skip link come with it. New category → the two places above. New npm script → COMMANDS.md. New content feature → APP.md. New feature → CHANGELOG.md UNRELEASED. URL changes → APP.md.
 
 ## Pre-push checklist
 

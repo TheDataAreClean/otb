@@ -2,9 +2,7 @@
 // styles.css, so this stays plain: no classes that need CSS to mean anything,
 // the section break is an <hr>, and relative links and images are made absolute.
 import { toHTML } from "@portabletext/to-html";
-
-const escapeHtml = (s: string) =>
-	s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+import { escapeXml as escapeHtml } from "./escape";
 
 export function portableTextToHtml(value: unknown, origin: string): string {
 	if (!Array.isArray(value)) return "";

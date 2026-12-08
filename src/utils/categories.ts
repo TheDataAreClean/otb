@@ -1,5 +1,15 @@
-// The four categories. Keep in step with seed/seed.json (the taxonomy terms)
-// and the badge icons in src/components/Badge.astro.
+// The four categories. Keep in step with seed/seed.json (the taxonomy terms).
+// Their icons are in ICONS below.
+export const SITE_TITLE = "Outside the Boxplot";
+
+// Box-plot icons (viewBox 0 0 20 10), drawn in currentColor. Used by Badge.astro and the social images.
+export const ICONS: Record<string, string> = {
+	median: `<rect x="2" y="1" width="16" height="8" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="10" y1="1" x2="10" y2="9" stroke="currentColor" stroke-width="1.5"/>`,
+	box: `<rect x="2" y="1" width="16" height="8" fill="currentColor" opacity="0.35"/><rect x="2" y="1" width="16" height="8" fill="none" stroke="currentColor" stroke-width="1.5"/>`,
+	whisker: `<line x1="1" y1="5" x2="5" y2="5" stroke="currentColor" stroke-width="1.5"/><line x1="1" y1="3" x2="1" y2="7" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="1" width="10" height="8" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="15" y1="5" x2="19" y2="5" stroke="currentColor" stroke-width="1.5"/><line x1="19" y1="3" x2="19" y2="7" stroke="currentColor" stroke-width="1.5"/>`,
+	outlier: `<line x1="1" y1="5" x2="13" y2="5" stroke="currentColor" stroke-width="1.5"/><line x1="1" y1="3" x2="1" y2="7" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="5" r="2.5" fill="currentColor"/>`,
+};
+
 export const categories = [
 	{ name: "Median", slug: "median", description: "Essays I have thought through for a while.", browse: "More essays" },
 	{ name: "Box", slug: "box", description: "Longer pieces that take a topic apart.", browse: "More analysis" },

@@ -1,16 +1,10 @@
 import type { APIRoute } from "astro";
 import { getEmDashCollection, getSiteSettings } from "emdash";
 import { portableTextToHtml } from "../utils/feed";
+import { escapeXml } from "../utils/escape";
+import { SITE_TITLE } from "../utils/categories";
 
 export const prerender = false;
-
-const escapeXml = (s: string) =>
-	s
-		.replace(/&/g, "&amp;")
-		.replace(/</g, "&lt;")
-		.replace(/>/g, "&gt;")
-		.replace(/"/g, "&quot;")
-		.replace(/'/g, "&apos;");
 
 // CDATA cannot contain "]]>"; split it across two sections.
 const cdata = (s: string) => `<![CDATA[${s.replace(/]]>/g, "]]]]><![CDATA[>")}]]>`;
@@ -19,7 +13,7 @@ export const GET: APIRoute = async ({ site, url }) => {
 	const siteUrl = site ?? new URL(url.origin);
 	const origin = siteUrl.origin;
 	const settings = await getSiteSettings();
-	const siteTitle = settings?.title ?? "Outside the Boxplot";
+	const siteTitle = settings?.title ?? SITE_TITLE;
 	const siteTagline = settings?.tagline ?? "";
 
 	const { entries: posts } = await getEmDashCollection("posts", {
