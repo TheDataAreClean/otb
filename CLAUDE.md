@@ -16,6 +16,8 @@ Operating manual for Claude. Architecture: [APP.md](APP.md). Commands: [COMMANDS
 - **Never change `wrangler.jsonc` names** (D1, R2) after the first deploy; that points the site at a new empty database.
 - **Tokens live in the first `:root` block** of `src/styles/styles.css`. Hex values belong there only. `/style/` parses that block and fails the build on any line that isn't `--name: value; /* note */` or a `/* — Group — */` comment.
 - **Callouts, margin notes** are HTML blocks; the **section break** is the `break` block overridden in `Break.astro`. HTML is sanitized — stick to `div`, `aside`, `class`, `data-*`.
+- **Passkeys are tied to the address they were created on.** `EMDASH_SITE_URL` in `wrangler.jsonc` pins the real domain; never set up or sign in on the `workers.dev` address.
+- **Setup sets `site:staging`**, which adds `noindex` everywhere until it is switched off in the admin.
 - **Never commit** `.env`, `.dev.vars`, `data.db` or Cloudflare tokens.
 - The sandboxed build can't reach Google Fonts; a `Noto Sans` font warning there is harmless.
 

@@ -10,9 +10,10 @@ wrangler.jsonc          Worker, D1, R2, cron, custom domain
 src/worker.ts           Worker entry (EmDash handler + scheduled publishing)
 src/live.config.ts      EmDash content loader
 src/layouts/Base.astro  HTML shell: head, nav, footer
-src/pages/              index, category/[slug], posts/[slug], [slug] (pages), style, rss.xml, 404
+src/pages/              admin (redirect), index, category/[slug], posts/[slug], [slug] (pages), style, rss.xml, feed.xml (redirect), 404
 src/components/         Badge, FilterNav, PostList, Break, Body
 src/utils/categories.ts The four categories, dividers, date format
+src/utils/feed.ts       Portable Text → HTML for the RSS feed
 src/utils/tokens.ts     Parses styles.css :root at build time → /style/
 src/styles/styles.css   All styles; tokens in the first :root block
 public/                 Favicon, icons, manifest, images, js/margin-notes.js
@@ -22,7 +23,7 @@ scripts/build-seed.mjs  Builds seed.json
 
 ## URLs
 
-`/` list · `/category/{slug}/` · `/posts/{slug}/` · `/{slug}/` for pages (`/about/`, `/reference/`) · `/style/` (design tokens, read from the CSS, noindex, not in the nav) · `/rss.xml` · `/sitemap.xml` and `/robots.txt` from EmDash · `/_emdash/admin` (`/admin` redirects to it).
+`/` list · `/category/{slug}/` · `/posts/{slug}/` · `/{slug}/` for pages (`/about/`, `/reference/`) · `/style/` (design tokens, read from the CSS, noindex, not in the nav) · `/rss.xml` (RSS 2.0, full post text; `/feed.xml` redirects to it) · `/sitemap.xml` and `/robots.txt` from EmDash · `/_emdash/admin` (`/admin` redirects to it).
 
 ## Categories
 

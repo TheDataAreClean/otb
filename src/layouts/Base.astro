@@ -28,7 +28,9 @@ if (Astro.cache?.enabled) {
 }
 const siteTitle = settingsResult.data?.title ?? "Outside the Boxplot";
 const siteTagline = settingsResult.data?.tagline ?? "";
-const fullTitle = title === siteTitle || title.endsWith(` — ${siteTitle}`) ? title : `${title} — ${siteTitle}`;
+// getSeoMeta already appends the site name as "Title | Site"; plain titles get " — Site"
+const hasSiteName = title === siteTitle || title.endsWith(` — ${siteTitle}`) || title.endsWith(` | ${siteTitle}`);
+const fullTitle = hasSiteName ? title : `${title} — ${siteTitle}`;
 const menu = menuResult.data;
 
 const pageCtx = createPublicPageContext({

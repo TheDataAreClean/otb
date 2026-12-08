@@ -14,6 +14,12 @@ Needs a Cloudflare account with the domain's DNS on it. Check Cloudflare's curre
 
 `.github/workflows/deploy.yml` builds and deploys on every push to `main`. Add repo secrets `CLOUDFLARE_API_TOKEN` (a token with *Edit Cloudflare Workers* permission) and `CLOUDFLARE_ACCOUNT_ID`. Content changes in the admin do not need a deploy; only code and `seed/` changes do, and the seed only runs at first setup.
 
+## Domain, passkeys and the staging flag
+
+- `wrangler.jsonc` pins `EMDASH_SITE_URL` to `https://otb.thedataareclean.com`, so passkeys are always created for the real domain. Create the admin account at `https://otb.thedataareclean.com/_emdash/admin`, not on the `workers.dev` address (a passkey only works on the address it was made on).
+- If you ever lock yourself out, the admin account lives in D1 (`users`, `credentials`); clearing those rows and the `emdash:setup_complete` option re-opens the setup wizard.
+- Setup turns on a **staging** flag, which adds `noindex` to every page. Turn it off in the admin (Settings, General) when you want search engines to list the site.
+
 ## Writing
 
 Each post gets one **Category** (Median, Box, Whisker, Outlier) and an **Excerpt**. Callouts and margin notes are HTML blocks, and the section break is a Divider block; see `/reference/`.

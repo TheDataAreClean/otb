@@ -3,7 +3,10 @@
 	"name": "outside-the-boxplot",
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
-	"compatibility_flags": ["nodejs_compat"],
+	"compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+	// Pins the canonical origin, so passkeys are always created for the real domain
+	// whichever address (workers.dev or the custom domain) the admin is opened on.
+	"vars": { "EMDASH_SITE_URL": "https://otb.thedataareclean.com" },
 	"routes": [{ "pattern": "otb.thedataareclean.com", "custom_domain": true }],
 	"d1_databases": [
 		{

@@ -581,7 +581,7 @@ a {
   color: var(--color-text-muted);
 }
 
-/* The phrase a margin note is about, highlighted by src/js/margin-notes.js */
+/* The phrase a margin note is about, highlighted by public/js/margin-notes.js */
 
 .margin-note-anchor {
   background: var(--color-accent-pale);
