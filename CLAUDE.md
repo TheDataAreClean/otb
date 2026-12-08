@@ -31,4 +31,4 @@ Operating manual for Claude. Architecture: [APP.md](APP.md). Commands: [COMMANDS
 - [ ] `npm run dev`: home, a category, a post, /about/, /reference/, /rss.xml, 404 all render
 - [ ] `npx emdash seed --validate seed/seed.json` passes if the seed changed
 
-**Commit convention:** `{Type}: {description}` — `Add` `Fix` `Update` `Redesign` `Refactor` `Docs` `Chore`. Release: tag `vX.Y.Z`, update `version` in `package.json`, move UNRELEASED to a dated block.
+**Commit convention:** `{Type}: {description}` — `Add` `Fix` `Update` `Redesign` `Refactor` `Docs` `Chore`. Release: tag `vX.Y.Z`, update `version` in `package.json`, move UNRELEASED to a dated block, then publish the release with the changelog block as its notes: `gh release create vX.Y.Z --title vX.Y.Z --notes-file <(scripts/release-notes.sh X.Y.Z)`.

@@ -9,5 +9,6 @@
 | `npm run typecheck` | `astro check` |
 | `npm run deploy` | Build and `wrangler deploy` |
 | `npx emdash seed --validate seed/seed.json` | Validate the seed file |
+| `scripts/release-notes.sh X.Y.Z` | Print the CHANGELOG block for a version, as GitHub release notes |
 
 Release: `git tag -a vX.Y.Z -m "…"` and `git push origin vX.Y.Z`. Commit convention: `{Type}: {description}`.
