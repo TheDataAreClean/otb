@@ -31,3 +31,7 @@ Each post gets one **Category** (Median, Box, Whisker, Outlier) and an **Excerpt
 ## Backups
 
 `npx wrangler d1 export outside-the-boxplot --remote --output backup.sql`, and `npx emdash export-seed` for the schema and content as a seed file.
+
+## SEO and social defaults
+
+Head tags (description, Open Graph, Twitter card, JSON-LD, canonical) come from EmDash's `EmDashHead` and `getSeoMeta`. Set the site-wide values in the admin under Settings → SEO: default social image (needed for large link previews), title separator, Search Console/Bing verification, and the AI-crawler opt-out. Per entry, the SEO panel in the editor overrides title, description, image and canonical, and its noindex flag keeps a page out of the sitemap. The Reference page is flagged noindex.

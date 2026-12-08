@@ -12,12 +12,14 @@ interface Props {
 	image?: string | null;
 	canonical?: string | null;
 	noindex?: boolean;
+	/** Robots directive from getSeoMeta (the admin's SEO panel), e.g. "noindex, nofollow" */
+	robots?: string | null;
 	margins?: boolean;
 	/** Content reference, for plugin page contributions on content pages */
 	content?: { collection: string; id: string; slug?: string | null };
 }
 
-const { title, pageTitle, description, image, canonical, noindex, margins, content } = Astro.props;
+const { title, pageTitle, description, image, canonical, noindex, robots, margins, content } = Astro.props;
 const [settingsResult, menuResult] = await Promise.all([
 	getSiteSettingsWithCacheHint(),
 	getMenuWithCacheHint("primary"),
@@ -32,6 +34,10 @@ const siteTagline = settingsResult.data?.tagline ?? "";
 const hasSiteName = title === siteTitle || title.endsWith(` — ${siteTitle}`) || title.endsWith(` | ${siteTitle}`);
 const fullTitle = hasSiteName ? title : `${title} — ${siteTitle}`;
 const menu = menuResult.data;
+// Content pages get their canonical from getSeoMeta; list pages fall back to the same shape
+// (absolute, no trailing slash, matching the sitemap). Pages that are noindex get none.
+const path = Astro.url.pathname.replace(/\/$/, "");
+const canonicalUrl = canonical ?? (noindex ? null : new URL(path || "/", Astro.url.origin).href);
 
 const pageCtx = createPublicPageContext({
 	Astro,
@@ -40,7 +46,7 @@ const pageCtx = createPublicPageContext({
 	title: fullTitle,
 	pageTitle: pageTitle ?? title,
 	description: description ?? siteTagline,
-	canonical,
+	canonical: canonicalUrl,
 	image,
 	content,
 	siteName: siteTitle,
@@ -54,7 +60,7 @@ const pageCtx = createPublicPageContext({
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
 		<meta name="theme-color" content="#4a7c59" />
-		{noindex && <meta name="robots" content="noindex" />}
+		{(robots || noindex) && <meta name="robots" content={robots ?? "noindex"} />}
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
