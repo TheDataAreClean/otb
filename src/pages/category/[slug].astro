@@ -17,7 +17,7 @@ const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<Base title={category.name} description={category.description}>
+<Base title={category.name} description={category.description} image={new URL(`/og/category/${category.slug}.png`, Astro.url.origin).href}>
 	<section class="home">
 		<FilterNav active={category.slug} />
 		<h1 class="category-heading">{category.name}</h1>

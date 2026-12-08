@@ -46,6 +46,13 @@ const title = (g: string) => g.replace(/^Colour:\s*/, "").replace(/^./, (c) => c
 /** The brand accent, for the one place a hex is needed outside CSS (the theme-color meta tag). */
 export const accentColor = colors.find((t) => t.name === "--color-accent")?.value ?? "";
 
+/** Look up a colour token by name, for the social images (drawn by satori, which can't read CSS variables). */
+export const color = (name: string): string => {
+	const v = colors.find((t) => t.name === name)?.value;
+	if (!v) throw new Error("tokens: no colour token " + name);
+	return v;
+};
+
 export const tokens = {
 	colorGroups: [...new Set(colors.map((t) => t.group))].map((g) => ({
 		title: title(g),

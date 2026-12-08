@@ -22,8 +22,8 @@ The mark is wide (about 2:1), so square icons centre it with space above and bel
 
 | File | Use |
 |---|---|
-| `default.png` | Site-wide default: admin Settings → SEO → default social image. Home, About, Reference and Style use it |
+| `default.png` | Site-wide sample; a copy is served as the fallback at `public/images/og-default.png` |
 | `category-{median,box,whisker,outlier}.png` | One per category page |
 | `article-{category}.png` | Samples of the article layout: title, then category badge and date. The titles are placeholder text |
 
-The category and article images are not wired into the site yet; today only `default.png` is used (uploaded in the admin).
+The site now draws these images itself on the Worker (`src/utils/og.ts`), so nothing here needs uploading. If the template changes, regenerate these samples and `public/images/og-default.png` to match.

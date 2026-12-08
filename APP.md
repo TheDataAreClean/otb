@@ -17,6 +17,8 @@ src/utils/feed.ts       Portable Text → HTML for the RSS feed
 src/utils/tokens.ts     Parses styles.css :root at build time → /style/
 src/styles/styles.css   All styles; tokens in the first :root block
 public/                 Favicon, icons, manifest, images, js/margin-notes.js
+src/utils/og.ts          Social image template (satori + resvg-wasm); routes in src/pages/og/
+public/fonts/           IBM Plex woff files the social images are drawn with
 brand/                  Upload-ready icons and social images (not served; see brand/README.md)
 seed/                   base.json + content/*.md → seed.json (first setup only)
 scripts/build-seed.mjs  Builds seed.json

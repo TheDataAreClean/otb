@@ -7,6 +7,7 @@ Version bump policy: MAJOR = complete visual redesign or change in site concept;
 ## UNRELEASED
 
 - change: category descriptions and "More…" links reworded (seed, `categories.ts`, live categories); category social images updated to match
+- feat: social images are drawn on the Worker from the template (`/og/site.png`, `/og/category/<slug>.png`, `/og/posts/<slug>.png`); a post's SEO-panel image still wins, and a failed render redirects to `/images/og-default.png`
 - feat: `brand/` folder with upload-ready icons (CMS, favicon, Apple, Android, maskable) and 1200 × 630 social images
 
 ---

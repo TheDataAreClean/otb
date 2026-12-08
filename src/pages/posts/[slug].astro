@@ -34,7 +34,7 @@ const older = i >= 0 ? all[i + 1] ?? null : null;
 	pageTitle={seo.ogTitle}
 	description={seo.description}
 	canonical={seo.canonical}
-	image={seo.ogImage}
+	image={seo.ogImage ?? new URL(`/og/posts/${encodeURIComponent(slug)}.png`, Astro.url.origin).href}
 	robots={seo.robots}
 	margins
 	content={{ collection: "posts", id: post.data.id, slug }}

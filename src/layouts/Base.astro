@@ -48,7 +48,7 @@ const pageCtx = createPublicPageContext({
 	pageTitle: pageTitle ?? title,
 	description: description ?? siteTagline,
 	canonical: canonicalUrl,
-	image,
+	image: image ?? new URL("/og/site.png", Astro.url.origin).href,
 	content,
 	siteName: siteTitle,
 });
