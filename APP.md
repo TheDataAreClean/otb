@@ -22,7 +22,7 @@ scripts/build-seed.mjs  Builds seed.json
 
 ## URLs
 
-`/` list · `/category/{slug}/` · `/posts/{slug}/` · `/{slug}/` for pages (`/about/`, `/reference/`) · `/style/` (design tokens, read from the CSS, noindex, not in the nav) · `/rss.xml` · `/sitemap.xml` and `/robots.txt` from EmDash · `/_emdash/admin`.
+`/` list · `/category/{slug}/` · `/posts/{slug}/` · `/{slug}/` for pages (`/about/`, `/reference/`) · `/style/` (design tokens, read from the CSS, noindex, not in the nav) · `/rss.xml` · `/sitemap.xml` and `/robots.txt` from EmDash · `/_emdash/admin` (`/admin` redirects to it).
 
 ## Categories
 
