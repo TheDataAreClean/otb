@@ -6,6 +6,8 @@ Version bump policy: MAJOR = complete visual redesign or change in site concept;
 
 ## UNRELEASED
 
+- feat: `brand/` folder with upload-ready icons (CMS, favicon, Apple, Android, maskable) and 1200 × 630 social images
+
 ---
 
 ## 2026-12-08 (v2.0.0)

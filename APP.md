@@ -17,6 +17,7 @@ src/utils/feed.ts       Portable Text → HTML for the RSS feed
 src/utils/tokens.ts     Parses styles.css :root at build time → /style/
 src/styles/styles.css   All styles; tokens in the first :root block
 public/                 Favicon, icons, manifest, images, js/margin-notes.js
+brand/                  Upload-ready icons and social images (not served; see brand/README.md)
 seed/                   base.json + content/*.md → seed.json (first setup only)
 scripts/build-seed.mjs  Builds seed.json
 ```
