@@ -43,6 +43,9 @@ const colors = named("--color-");
 // "Colour: surfaces" → "Surfaces"
 const title = (g: string) => g.replace(/^Colour:\s*/, "").replace(/^./, (c) => c.toUpperCase());
 
+/** The brand accent, for the one place a hex is needed outside CSS (the theme-color meta tag). */
+export const accentColor = colors.find((t) => t.name === "--color-accent")?.value ?? "";
+
 export const tokens = {
 	colorGroups: [...new Set(colors.map((t) => t.group))].map((g) => ({
 		title: title(g),

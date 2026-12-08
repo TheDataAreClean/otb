@@ -43,6 +43,10 @@ HTML blocks are sanitized by EmDash (`div`, `aside`, `class`, `data-*` are allow
 
 In the editor, set a callout or margin-note HTML block to **Inline** rendering (the default isolated frame ignores site CSS). The About and Reference pages are seeded as native blocks (headings, lists, table, quote, code, image, dividers), so all their text is editable.
 
+## Accessibility and head tags
+
+Every page has one `h1` (the home page's is visually hidden) and a skip-to-content link in `Base.astro`. Head tags come from EmDash (`EmDashHead`, `getSeoMeta`); `Base.astro` adds a canonical URL on list pages and takes `robots` from the SEO panel. The `theme-color` meta tag is read from the `--color-accent` token.
+
 ## Dropped in v2.0.0
 
 Eleventy, GitHub Pages, Sveltia CMS, generated OG/icon images, the Atom feed (now RSS 2.0), heading anchors, footnotes.

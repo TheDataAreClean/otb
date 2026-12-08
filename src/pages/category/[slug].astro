@@ -20,7 +20,7 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 <Base title={category.name} description={category.description}>
 	<section class="home">
 		<FilterNav active={category.slug} />
-		<p class="category-heading">{category.name}</p>
+		<h1 class="category-heading">{category.name}</h1>
 		<PostList posts={posts} />
 	</section>
 </Base>

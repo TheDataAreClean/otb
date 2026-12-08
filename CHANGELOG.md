@@ -6,6 +6,10 @@ Version bump policy: MAJOR = complete visual redesign or change in site concept;
 
 ## UNRELEASED
 
+---
+
+## 2026-12-08 (v2.0.0)
+
 Moves the site from Eleventy on GitHub Pages to EmDash on Cloudflare (Workers, D1, R2).
 
 - feat: Astro/EmDash site with the same design: home list and category filter, post and page templates, category badges, hand-drawn dividers and section break, callouts and margin notes
@@ -19,6 +23,9 @@ Moves the site from Eleventy on GitHub Pages to EmDash on Cloudflare (Workers, D
 - change: posts live at `/posts/{slug}/` (was `/posts/{category}/{slug}/`); no posts existed yet
 - feat: `/admin` redirects to the EmDash admin at `/_emdash/admin`
 - feat: `/style/` ported, still read from `styles.css`'s `:root` block at build time
+- fix: the home and category pages had no `h1`; added (visually hidden on home), plus a skip-to-content link
+- fix: two contrast notes in the design tokens were wrong (`--color-text` is ~16.7:1; `--color-accent-border` is ~2.6:1, decorative only)
+- change: the `theme-color` meta tag is read from the `--color-accent` token instead of a hardcoded hex
 - remove: Eleventy, GitHub Pages deploy, Sveltia CMS, image generation, Atom feed, heading anchors, footnotes
 
 ---

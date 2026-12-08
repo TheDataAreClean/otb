@@ -12,14 +12,14 @@
   --color-divider:       #d8d8d4;
 
   /* — Colour: text — */
-  --color-text:          #1a1a18;   /* ~18:1 on bg  — AAA */
+  --color-text:          #1a1a18;   /* ~16.7:1 on bg — AAA */
   --color-text-muted:    #666660;   /*  ~5.5:1 on bg — AA  */
 
   /* — Colour: accent — */
   --color-accent:        #4a7c59;   /* ~4.65:1 on bg — AA  */
   --color-accent-dark:   #3d6b4a;   /* ~5.9:1 on bg  — AA+ */
   --color-accent-pale:   #e8f2e4;
-  --color-accent-border: #7aab8a;   /* ~3.3:1 on surface — passes UI contrast */
+  --color-accent-border: #7aab8a;   /* ~2.6:1 on surface — decorative borders only, below the 3:1 UI minimum */
 
   /* — Colour: callouts — */
   --color-note-bg:       #fdf6e3;
@@ -114,6 +114,38 @@ a {
   color: var(--color-accent);
   text-underline-offset: 2px;
   text-decoration-skip-ink: auto;
+}
+
+/* === Accessibility helpers ================================ */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-2);
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  transform: translateY(-300%);
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 /* === Layout =============================================== */
@@ -734,6 +766,7 @@ a {
 }
 
 .category-heading {
+  margin-top: 0;
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: normal;

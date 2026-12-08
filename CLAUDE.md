@@ -23,7 +23,7 @@ Operating manual for Claude. Architecture: [APP.md](APP.md). Commands: [COMMANDS
 
 ## Review triggers
 
-- New category → the three places above. New npm script → COMMANDS.md. New content feature → APP.md. New feature → CHANGELOG.md UNRELEASED. URL changes → APP.md.
+- New page template → one `h1`, and it goes through `Base.astro` so canonical, robots and the skip link come with it. New category → the three places above. New npm script → COMMANDS.md. New content feature → APP.md. New feature → CHANGELOG.md UNRELEASED. URL changes → APP.md.
 
 ## Pre-push checklist
 

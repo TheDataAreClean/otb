@@ -5,7 +5,7 @@ Ideas and backlog. Shipped items live in [CHANGELOG.md](CHANGELOG.md).
 ## NOW
 
 - First deploy and a pass through the admin: write a real post per category and check the editor's HTML block, Divider and image blocks.
-- Add an OG image (the generated one was dropped).
+- Social images: upload a default 1200 × 630 image in the admin (Settings → SEO). Per-category and per-article images in the site's style are designed but not built yet.
 
 ## NEXT
 

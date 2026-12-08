@@ -4,6 +4,7 @@ import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import logo from "../../public/images/logo.svg?raw";
 import "../styles/styles.css";
+import { accentColor } from "../utils/tokens";
 
 interface Props {
 	title: string;
@@ -59,7 +60,7 @@ const pageCtx = createPublicPageContext({
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
-		<meta name="theme-color" content="#4a7c59" />
+		<meta name="theme-color" content={accentColor} />
 		{(robots || noindex) && <meta name="robots" content={robots ?? "noindex"} />}
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -73,6 +74,7 @@ const pageCtx = createPublicPageContext({
 	</head>
 	<body>
 		<EmDashBodyStart page={pageCtx} />
+		<a class="skip-link" href="#main-content">Skip to content</a>
 
 		<header class="site-header">
 			<nav class="nav" aria-label="Site navigation">

@@ -1,4 +1,4 @@
-// Margin notes with a phrase — {% marginnote "phrase" %} renders
+// Margin notes with a phrase — an HTML block holding
 // <aside class="margin-note" data-anchor="phrase">. This highlights that phrase
 // in the block right after the note and links the two on hover / focus.
 // Without JS the note is still a readable aside beside the next block.
