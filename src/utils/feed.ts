@@ -10,7 +10,7 @@ export function portableTextToHtml(value: unknown, origin: string): string {
 	if (!Array.isArray(value)) return "";
 	const abs = (href: string) => (href.startsWith("/") && !href.startsWith("//") ? origin + href : href);
 
-	return toHTML(value as any, {
+	const options: Parameters<typeof toHTML>[1] = {
 		onMissingComponent: false,
 		components: {
 			marks: {
@@ -24,6 +24,19 @@ export function portableTextToHtml(value: unknown, origin: string): string {
 				break: () => "<hr>",
 				htmlBlock: ({ value }) => (typeof value?.html === "string" ? value.html : ""),
 				code: ({ value }) => `<pre><code>${escapeHtml(value?.code ?? "")}</code></pre>`,
+				table: ({ value }) => {
+					const rows: any[] = Array.isArray(value?.rows) ? value.rows : [];
+					const cell = (c: any) => {
+						const tag = c?.isHeader ? "th" : "td";
+						const inner = toHTML(
+							[{ _type: "block", style: "normal", markDefs: c?.markDefs ?? [], children: c?.content ?? [] }] as any,
+							options,
+						).replace(/^<p>|<\/p>$/g, "");
+						return `<${tag}>${inner}</${tag}>`;
+					};
+					const body = rows.map((r) => `<tr>${(r?.cells ?? []).map(cell).join("")}</tr>`).join("");
+					return `<table>${body}</table>`;
+				},
 				image: ({ value }) => {
 					const src = value?.asset?.url ?? (value?.asset?._ref ? `/_emdash/api/media/file/${encodeURIComponent(value.asset._ref)}` : "");
 					if (!src) return "";
@@ -32,5 +45,6 @@ export function portableTextToHtml(value: unknown, origin: string): string {
 				},
 			},
 		},
-	});
+	};
+	return toHTML(value as any, options);
 }
