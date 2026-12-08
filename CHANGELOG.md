@@ -6,6 +6,7 @@ Version bump policy: MAJOR = complete visual redesign or change in site concept;
 
 ## UNRELEASED
 
+- change: category descriptions and "More…" links reworded (seed, `categories.ts`, live categories); category social images updated to match
 - feat: `brand/` folder with upload-ready icons (CMS, favicon, Apple, Android, maskable) and 1200 × 630 social images
 
 ---
