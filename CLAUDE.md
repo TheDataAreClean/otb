@@ -31,4 +31,13 @@ Operating manual for Claude. Architecture: [APP.md](APP.md). Commands: [COMMANDS
 - [ ] `npm run dev`: home, a category, a post, /about/, /reference/, /rss.xml, 404 all render
 - [ ] `npx emdash seed --validate seed/seed.json` passes if the seed changed
 
-**Commit convention:** `{Type}: {description}` — `Add` `Fix` `Update` `Redesign` `Refactor` `Docs` `Chore`. Release: tag `vX.Y.Z`, update `version` in `package.json`, move UNRELEASED to a dated block, then publish the release with the changelog block as its notes: `gh release create vX.Y.Z --title vX.Y.Z --notes-file <(scripts/release-notes.sh X.Y.Z)`.
+**Commit convention:** `{Type}: {description}` — `Add` `Fix` `Update` `Redesign` `Refactor` `Docs` `Chore`.
+
+## Releases and tags
+
+Always the same shape, so the tag list and release page read alike:
+
+1. **Version:** semver per the CHANGELOG policy. Set `version` in `package.json` and `package-lock.json` (top two entries), and move UNRELEASED to a block headed `## YYYY-MM-DD (vX.Y.Z)` with a one-sentence summary, then bullets, in the release PR.
+2. **Tag:** `vX.Y.Z`, annotated, on the release PR's merge commit on `main`, with the message `vX.Y.Z`: `git tag -a vX.Y.Z <merge-sha> -m "vX.Y.Z" && git push origin vX.Y.Z`. Never tag a branch commit; never move or reuse a tag.
+3. **Release:** title `vX.Y.Z`, notes are the CHANGELOG block verbatim, newest release marked latest: `gh release create vX.Y.Z --title vX.Y.Z --notes-file <(scripts/release-notes.sh X.Y.Z) --latest`. To fix an existing release: `gh release edit vX.Y.Z --notes-file <(scripts/release-notes.sh X.Y.Z)`.
+4. Release in version order; one release per tag. Claude's sandbox cannot push tags, so Claude gives cube these commands with the merge SHA filled in.
