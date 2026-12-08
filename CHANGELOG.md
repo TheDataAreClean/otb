@@ -6,6 +6,19 @@ Version bump policy: MAJOR = complete visual redesign or change in site concept;
 
 ## UNRELEASED
 
+## 2026-12-08 (v2.1.0)
+
+Brand assets, reworded categories, generated social images, and a code-review cleanup.
+
+- change: category descriptions and "More…" links reworded (seed, `categories.ts`, live categories); category social images updated to match
+- feat: social images are drawn on the Worker from the template (`/og/site.png`, `/og/category/<slug>.png`, `/og/posts/<slug>.png`); a post's SEO-panel image still wins, and a failed render redirects to `/images/og-default.png`
+- feat: `brand/` folder with upload-ready icons (CMS, favicon, Apple, Android, maskable) and 1200 × 630 social images
+- perf: fonts are self-hosted (woff2, preloaded, `font-display: swap`); the render-blocking Google Fonts request and two preconnects are gone
+- perf: the post page finds its newer/older neighbours with two one-row queries instead of loading up to 500 posts
+- perf: `public/_headers` caches fonts for a year and images for a day
+- refactor: category icons live once in `categories.ts` (Badge and the social images both use them); one `entrySeo` helper replaces two copies of the SEO setup; one XML/HTML escaper; the site title fallback is one constant
+- chore: removed the unused `logo.png` and `logo-mark.svg`
+
 ---
 
 ## 2026-12-08 (v2.0.0)

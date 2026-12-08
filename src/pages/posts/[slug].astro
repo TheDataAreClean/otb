@@ -1,9 +1,10 @@
 ---
-import { getEmDashEntry, getEmDashCollection, getSeoMeta, decodeSlug, getSiteSettings } from "emdash";
+import { getEmDashEntry, getEmDashCollection, decodeSlug } from "emdash";
 import Base from "../../layouts/Base.astro";
 import Body from "../../components/Body.astro";
 import Badge from "../../components/Badge.astro";
 import { categoryBySlug, formatDate } from "../../utils/categories";
+import { entrySeo } from "../../utils/seo";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -12,21 +13,18 @@ const { entry: post, cacheHint } = await getEmDashEntry("posts", slug);
 if (!post) return Astro.rewrite("/404");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-const settings = await getSiteSettings();
-const seo = getSeoMeta(post, {
-	siteTitle: settings?.title ?? "Outside the Boxplot",
-	siteUrl: Astro.url.origin,
-	path: Astro.url.pathname.replace(/\/$/, ""),
-});
+const seo = await entrySeo(post, Astro.url);
 
 const category = post.data.terms?.category?.[0];
 const browse = category ? categoryBySlug[category.slug]?.browse ?? `More ${category.label} posts` : "";
 
-// Newer / older neighbours, by published date
-const { entries: all } = await getEmDashCollection("posts", { orderBy: { published_at: "desc" }, limit: 500 });
-const i = all.findIndex((p) => p.id === post.id);
-const newer = i > 0 ? all[i - 1] : null;
-const older = i >= 0 ? all[i + 1] ?? null : null;
+// Newer / older neighbours: one small query each, not the whole collection
+const published = post.data.publishedAt?.toISOString();
+const neighbour = async (range: { gt: string } | { lt: string }, dir: "asc" | "desc") =>
+	published
+		? (await getEmDashCollection("posts", { where: { published_at: range }, orderBy: { published_at: dir }, limit: 1 })).entries[0] ?? null
+		: null;
+const [newer, older] = await Promise.all([neighbour({ gt: published! }, "asc"), neighbour({ lt: published! }, "desc")]);
 ---
 
 <Base
@@ -34,7 +32,7 @@ const older = i >= 0 ? all[i + 1] ?? null : null;
 	pageTitle={seo.ogTitle}
 	description={seo.description}
 	canonical={seo.canonical}
-	image={seo.ogImage}
+	image={seo.ogImage ?? new URL(`/og/posts/${encodeURIComponent(slug)}.png`, Astro.url.origin).href}
 	robots={seo.robots}
 	margins
 	content={{ collection: "posts", id: post.data.id, slug }}

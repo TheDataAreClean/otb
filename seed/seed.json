@@ -86,22 +86,22 @@
 				{
 					"slug": "median",
 					"label": "Median",
-					"description": "Finished, definitive essays — the central argument"
+					"description": "Essays I have thought through for a while."
 				},
 				{
 					"slug": "box",
 					"label": "Box",
-					"description": "Dense, substantial analysis — the main body"
+					"description": "Longer pieces that take a topic apart."
 				},
 				{
 					"slug": "whisker",
 					"label": "Whisker",
-					"description": "Recommendations and links — reaching outward"
+					"description": "Things worth exploring or trying."
 				},
 				{
 					"slug": "outlier",
 					"label": "Outlier",
-					"description": "Rough ideas and seeds — outside the expected range"
+					"description": "Rough ideas and open questions."
 				}
 			]
 		}
