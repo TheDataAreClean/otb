@@ -7,6 +7,7 @@
 | `npm run build` | Production build into `dist/` |
 | `npm run seed` | Rebuild `seed/seed.json` from `seed/base.json` and `seed/content/*.md` |
 | `npm run typecheck` | `astro check` |
+| `npm run check:size` | Dry-run deploy; fails when the Worker passes 10 MiB gzipped (Workers Paid) |
 | `npm run deploy` | Build and `wrangler deploy` |
 | `npx emdash seed --validate seed/seed.json` | Validate the seed file |
 | `scripts/release-notes.sh X.Y.Z` | Print the CHANGELOG block for a version, as GitHub release notes |

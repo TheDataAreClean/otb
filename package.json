@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "deploy": "astro build && wrangler deploy",
     "typecheck": "astro check",
+    "check:size": "scripts/check-worker-size.sh",
     "seed": "node scripts/build-seed.mjs"
   },
   "dependencies": {

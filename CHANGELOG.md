@@ -6,6 +6,7 @@ Version bump policy: MAJOR = complete visual redesign or change in site concept;
 
 ## UNRELEASED
 
+- chore: pull requests are checked (typecheck, build, Worker size) by `.github/workflows/check.yml`; Dependabot opens one grouped npm PR and one Actions PR a month; Node is pinned to 24 in `.nvmrc` for both workflows; `.editorconfig` records the indent per file type
 - chore: `scripts/release-notes.sh` prints a version's changelog block, so every GitHub release uses the same notes
 
 ## 2026-12-08 (v2.1.0)

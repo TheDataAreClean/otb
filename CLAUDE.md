@@ -27,7 +27,7 @@ Operating manual for Claude. Architecture: [APP.md](APP.md). Commands: [COMMANDS
 
 ## Pre-push checklist
 
-- [ ] `npm run build` succeeds
+- [ ] `npm run build` succeeds (the PR check also runs `npm run typecheck` and `npm run check:size`)
 - [ ] `npm run dev`: home, a category, a post, /about/, /reference/, /rss.xml, 404 all render
 - [ ] `npx emdash seed --validate seed/seed.json` passes if the seed changed
 
