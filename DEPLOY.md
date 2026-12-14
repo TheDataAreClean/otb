@@ -12,7 +12,7 @@ Needs a Cloudflare account with the domain's DNS on it. Check Cloudflare's curre
 
 ## Continuous deploy
 
-`.github/workflows/deploy.yml` builds and deploys on every push to `main`. Add repo secrets `CLOUDFLARE_API_TOKEN` (a token with *Edit Cloudflare Workers* permission; if a deploy complains about D1, R2 or KV, add Edit permission for that product to the token) and `CLOUDFLARE_ACCOUNT_ID`. Content changes in the admin do not need a deploy; only code and `seed/` changes do, and the seed only runs at first setup.
+`.github/workflows/deploy.yml` type-checks, builds, checks the Worker size and deploys on every push to `main` (or by hand: Actions → Deploy to Cloudflare → Run workflow), then requests the home page until it answers 200. Merging a pull request is what deploys, so the pull request check has to be green first. Add repo secrets `CLOUDFLARE_API_TOKEN` (a token with *Edit Cloudflare Workers* permission; if a deploy complains about D1, R2 or KV, add Edit permission for that product to the token) and `CLOUDFLARE_ACCOUNT_ID`. Content changes in the admin do not need a deploy; only code and `seed/` changes do, and the seed only runs at first setup.
 
 ## Domain, passkeys and the staging flag
 
