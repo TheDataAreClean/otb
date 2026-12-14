@@ -22,6 +22,7 @@ Astro (server output) on Cloudflare Workers with the EmDash integration. Content
 ```
 astro.config.mjs        Astro + EmDash (d1 + r2 bindings)
 wrangler.jsonc          Worker, D1, R2, cron, custom domain
+src/middleware.ts       Adds the security headers to every response (src/utils/headers.ts)
 src/worker.ts           Worker entry (EmDash handler + scheduled publishing)
 src/live.config.ts      EmDash content loader
 src/layouts/Base.astro  HTML shell: head, nav, footer
