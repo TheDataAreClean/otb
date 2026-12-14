@@ -48,5 +48,6 @@ Before v2.0.0 this was an Eleventy site on GitHub Pages; see [CHANGELOG.md](CHAN
 | [DEPLOY.md](DEPLOY.md) | First deploy, continuous deploy, domain, backups |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 | [FUTURE.md](FUTURE.md) | Ideas backlog |
-| [CLAUDE.md](CLAUDE.md) | Working instructions for Claude |
+| [AGENTS.md](AGENTS.md) | Rules, traps and checklists for AI agents and contributors |
+| [CLAUDE.md](CLAUDE.md) | Imports AGENTS.md; Claude-specific notes |
 | [.claude/skills/release/SKILL.md](.claude/skills/release/SKILL.md) | Pre-push checklist and release steps |
