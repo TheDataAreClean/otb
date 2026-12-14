@@ -6,6 +6,7 @@ Version bump policy: MAJOR = complete visual redesign or change in site concept;
 
 ## UNRELEASED
 
+- a11y: `npm run check:a11y` scans six pages with axe at 1440 and 390 wide; it found and this fixes the home link's label (it now holds the visible text) and the keyboard-unreachable code sample on `/style/`
 - chore: every response from the Worker carries security headers (HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and a CSP that limits framing, `<base>`, plugins and form targets; scripts and styles are not restricted yet) from `src/middleware.ts` and `src/utils/headers.ts`
 - chore: `.github/workflows/backup.yml` exports the D1 database on the 2nd of every month into the private R2 bucket `otb-backups` (needs the API token to have D1 and R2 Edit access)
 - docs: the working rules are in `AGENTS.md`, the cross-tool convention; `CLAUDE.md` imports it (`@AGENTS.md`) and holds only Claude-specific notes

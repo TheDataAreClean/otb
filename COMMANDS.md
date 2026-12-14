@@ -14,6 +14,7 @@ All runnable commands. Source: `package.json` and `scripts/`.
 | Preview the build | `npm run preview` |
 | Type check | `npm run typecheck` |
 | Worker size (fails over 10 MiB gzipped, Workers Paid) | `npm run check:size` |
+| Accessibility scan (axe, 6 pages at 1440 and 390; the dev server running; `CHROMIUM_PATH` if Playwright's browser isn't installed) | `npm run check:a11y` |
 | Rebuild `seed/seed.json` from `seed/base.json` and `seed/content/*.md` | `npm run seed` |
 | Validate the seed | `npx emdash seed --validate seed/seed.json` |
 | Build and deploy by hand (CI does this on every push to `main`) | `npm run deploy` |

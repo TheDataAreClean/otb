@@ -17,6 +17,7 @@ Operating manual for AI agents and contributors (Claude Code reads it through CL
 ## Before you push
 
 - `npm run typecheck`, `npm run build` and `npm run check:size` pass (the pull request check runs all three)
+- With the dev server running, `npm run check:a11y` finds no violations (CI can't run it)
 - `npm run dev`: home, a category, a post, /about/, /reference/, /style/, /rss.xml and the 404 render
 - `npx emdash seed --validate seed/seed.json` passes if the seed changed
 
