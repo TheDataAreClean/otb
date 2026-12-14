@@ -1,12 +1,28 @@
 # CLAUDE.md — Outside the Boxplot
 
-Operating manual for Claude. Architecture: [APP.md](APP.md). Commands: [COMMANDS.md](COMMANDS.md). Deploy: [DEPLOY.md](DEPLOY.md).
+Operating manual for Claude. Architecture: [APP.md](APP.md). Commands: [COMMANDS.md](COMMANDS.md). Deploy: [DEPLOY.md](DEPLOY.md). Releases: [the release skill](.claude/skills/release/SKILL.md).
+
+---
 
 ## Quick facts
 
 - **Stack:** EmDash (Astro CMS) on Cloudflare Workers · D1 · R2 · vanilla CSS
+- **Live:** https://otb.thedataareclean.com (Worker on Workers Paid; about 6.2 MiB gzipped)
 - **Local dev:** `npm run dev` → http://localhost:4321; skip setup with `/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin`
 - **Deploy:** push to `main` → GitHub Action builds and runs `wrangler deploy`. Content is edited in the admin, not git
+- **Node:** 24, from `.nvmrc`
+
+---
+
+## Before you push
+
+- `npm run typecheck`, `npm run build` and `npm run check:size` pass (the pull request check runs all three)
+- `npm run dev`: home, a category, a post, /about/, /reference/, /style/, /rss.xml and the 404 render
+- `npx emdash seed --validate seed/seed.json` passes if the seed changed
+
+The full checklist is in [the release skill](.claude/skills/release/SKILL.md).
+
+---
 
 ## Common traps
 
@@ -18,26 +34,40 @@ Operating manual for Claude. Architecture: [APP.md](APP.md). Commands: [COMMANDS
 - **Callouts, margin notes** are HTML blocks; the **section break** is the `break` block overridden in `Break.astro`. HTML is sanitized — stick to `div`, `aside`, `class`, `data-*`.
 - **Passkeys are tied to the address they were created on.** `EMDASH_SITE_URL` in `wrangler.jsonc` pins the real domain; never set up or sign in on the `workers.dev` address.
 - **Setup sets `site:staging`**, which adds `noindex` everywhere until it is switched off in the admin.
-- **Never commit** `.env`, `.dev.vars`, `data.db` or Cloudflare tokens.
 - The sandboxed build prints a `Noto Sans` font-provider warning (it can't reach the network); it is harmless. The site itself loads no third-party fonts.
+
+---
 
 ## Review triggers
 
-- New page template → one `h1`, and it goes through `Base.astro` so canonical, robots and the skip link come with it. New category → the two places above. New npm script → COMMANDS.md. New content feature → APP.md. New feature → CHANGELOG.md UNRELEASED. URL changes → APP.md.
+- **New page template:** one `h1`, and it goes through `Base.astro` so canonical, robots and the skip link come with it.
+- **New category:** the two places above.
+- **New npm script:** COMMANDS.md.
+- **New content feature or URL change:** APP.md.
+- **Anything a reader can see:** CHANGELOG.md under UNRELEASED.
+- **New dependency or EmDash upgrade:** `npm run check:size`.
 
-## Pre-push checklist
+---
 
-- [ ] `npm run build` succeeds (the PR check also runs `npm run typecheck` and `npm run check:size`)
-- [ ] `npm run dev`: home, a category, a post, /about/, /reference/, /rss.xml, 404 all render
-- [ ] `npx emdash seed --validate seed/seed.json` passes if the seed changed
+## Constraints
+
+- Never commit `.env`, `.dev.vars`, `data.db` or Cloudflare tokens.
+- Never hardcode a colour outside the token block.
+- No third-party fonts or scripts.
+- Content changes made in the admin are never tagged as releases.
+
+---
+
+## Standard
+
+This site follows the shared site standard (the `site-standard` skill: rule ids D, T, C, U, P, A, S, Q, R, V, B). Opt-outs:
+
+- None yet.
+
+---
+
+## Releases
+
+Semver per the CHANGELOG policy; every version gets a tag and a GitHub release whose notes are its CHANGELOG block. Steps, including the commands cube runs (the sandbox can't push tags): [the release skill](.claude/skills/release/SKILL.md).
 
 **Commit convention:** `{Type}: {description}` — `Add` `Fix` `Update` `Redesign` `Refactor` `Docs` `Chore`.
-
-## Releases and tags
-
-Always the same shape, so the tag list and release page read alike:
-
-1. **Version:** semver per the CHANGELOG policy. Set `version` in `package.json` and `package-lock.json` (top two entries), and move UNRELEASED to a block headed `## YYYY-MM-DD (vX.Y.Z)` with a one-sentence summary, then bullets, in the release PR.
-2. **Tag:** `vX.Y.Z`, annotated, on the release PR's merge commit on `main`, with the message `vX.Y.Z`: `git tag -a vX.Y.Z <merge-sha> -m "vX.Y.Z" && git push origin vX.Y.Z`. Never tag a branch commit; never move or reuse a tag.
-3. **Release:** title `vX.Y.Z`, notes are the CHANGELOG block verbatim, newest release marked latest: `gh release create vX.Y.Z --title vX.Y.Z --notes-file <(scripts/release-notes.sh X.Y.Z) --latest`. To fix an existing release: `gh release edit vX.Y.Z --notes-file <(scripts/release-notes.sh X.Y.Z)`.
-4. Release in version order; one release per tag. Claude's sandbox cannot push tags, so Claude gives cube these commands with the merge SHA filled in.

@@ -1,6 +1,6 @@
 # DEPLOY.md — Cloudflare
 
-Needs a Cloudflare account with the domain's DNS on it. Check Cloudflare's current pricing and limits for Workers, D1 and R2 before relying on the free plan. The Worker bundle is about 5.6 MiB gzipped (`npx wrangler deploy --dry-run` prints it), so confirm your plan's Worker size limit; the first deploy succeeded on this account.
+Needs a Cloudflare account with the domain's DNS on it. Check Cloudflare's current pricing and limits for Workers, D1 and R2 before relying on the free plan. The Worker bundle is about 6.2 MiB gzipped (`npm run check:size` prints it, and fails over 10 MiB), so confirm your plan's Worker size limit; the first deploy succeeded on this account.
 
 ## First deploy
 
