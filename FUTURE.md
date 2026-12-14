@@ -14,7 +14,6 @@ Unshipped ideas only. Shipped items live in [CHANGELOG.md](CHANGELOG.md); remove
 
 - Footnotes and heading anchors (not supported by EmDash's blocks).
 - A real `callout` / `marginNote` block type via an EmDash plugin, instead of raw HTML.
-- Monthly D1 backup to a private R2 bucket (site standard B1; copy photos's `emdash-backup.yml`).
 
 ---
 

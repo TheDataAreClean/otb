@@ -6,6 +6,7 @@ Version bump policy: MAJOR = complete visual redesign or change in site concept;
 
 ## UNRELEASED
 
+- chore: `.github/workflows/backup.yml` exports the D1 database on the 2nd of every month into the private R2 bucket `otb-backups` (needs the API token to have D1 and R2 Edit access)
 - docs: the working rules are in `AGENTS.md`, the cross-tool convention; `CLAUDE.md` imports it (`@AGENTS.md`) and holds only Claude-specific notes
 - docs: the docs follow the site standard's shape: README (quickstart, layout, docs table), CLAUDE.md (quick facts, before you push, traps, triggers, constraints, standard, releases), COMMANDS.md (tasks, release, notes), APP.md (at a glance, stack), FUTURE.md refreshed; the pre-push checklist and release steps move to `.claude/skills/release/SKILL.md`
 - chore: pull requests are checked (typecheck, build, Worker size) by `.github/workflows/check.yml`; Dependabot opens one grouped npm PR and one Actions PR a month; Node is pinned to 24 in `.nvmrc` for both workflows; `.editorconfig` records the indent per file type

@@ -30,7 +30,7 @@ Each post gets one **Category** (Median, Box, Whisker, Outlier) and an **Excerpt
 
 ## Backups
 
-`npx wrangler d1 export outside-the-boxplot --remote --output backup.sql`, and `npx emdash export-seed` for the schema and content as a seed file.
+`.github/workflows/backup.yml` exports the D1 database on the 2nd of every month (and on demand: Actions → Backup → Run workflow) into the private R2 bucket `otb-backups` under `d1/`. The `CLOUDFLARE_API_TOKEN` secret needs Edit access to D1 and R2 for it. By hand: `npx wrangler d1 export outside-the-boxplot --remote --output backup.sql`. `npx emdash export-seed` gives the schema and content as a seed file. To restore into a local database: `npx wrangler d1 execute outside-the-boxplot --local --file backup.sql`.
 
 ## SEO and social defaults
 
