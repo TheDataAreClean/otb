@@ -20,6 +20,7 @@ for (const width of WIDTHS) {
 		const res = await page.goto(BASE + path, { waitUntil: 'load' });
 		if (!res || res.status() >= 500) found.push(`${path} at ${width}: HTTP ${res?.status()}`);
 		await page.evaluate(() => document.fonts.ready);
+		await page.waitForTimeout(500); // let fades and transitions settle: axe misjudges a half-faded element
 		await page.addScriptTag({ content: axe });
 		const v = await page.evaluate(async () => (await window.axe.run(document)).violations.map((x) => `${x.id} (${x.nodes.length}): ${x.nodes[0].target.join(' ')}`));
 		for (const x of v) found.push(`${path} at ${width}: ${x}`);
