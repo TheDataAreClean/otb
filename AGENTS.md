@@ -69,7 +69,7 @@ This site follows the shared site standard (the `site-standard` skill: rule ids 
 
 ## Releases
 
-Semver per the CHANGELOG policy; every version gets a tag and a GitHub release whose notes are its CHANGELOG block. Steps, including the commands cube runs (the sandbox can't push tags): [the release skill](.claude/skills/release/SKILL.md).
+Semver per the CHANGELOG policy; every version gets an annotated tag; only a **major** version (`vX.0.0`) also gets a GitHub release, whose notes are its CHANGELOG block; minor and patch versions are tags only. Steps, including the commands cube runs (the sandbox can't push tags): [the release skill](.claude/skills/release/SKILL.md).
 
 **Commit convention:** `{Type}: {description}` — `Add` `Fix` `Update` `Redesign` `Refactor` `Docs` `Chore`.
 

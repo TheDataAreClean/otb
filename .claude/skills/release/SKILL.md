@@ -27,14 +27,14 @@ Always the same shape, so the tag list and release page read alike.
 
 1. **Version** (in the release PR): semver per the CHANGELOG policy. `npm version <major|minor|patch> --no-git-tag-version` sets `package.json` and `package-lock.json`. Move UNRELEASED to a block headed `## YYYY-MM-DD (vX.Y.Z)` with a one-sentence summary, then bullets.
 2. **Tag** (after it merges): `vX.Y.Z`, annotated, on the release PR's merge commit on `main`, message `vX.Y.Z`. Never tag a branch commit; never move or reuse a tag.
-3. **Release:** title `vX.Y.Z`, notes are the CHANGELOG block verbatim, newest marked latest.
-4. Release in version order; one release per tag.
+3. **Release (major versions only):** a major (`vX.0.0`) gets a GitHub release, titled `vX.0.0`, notes the CHANGELOG block verbatim, marked latest. Minor and patch versions are tags only: no release.
 
 The sandbox can't push tags, so Claude gives cube these commands with the merge SHA filled in:
 
 ```sh
 git checkout main && git pull
 git tag -a vX.Y.Z <merge-sha> -m "vX.Y.Z" && git push origin vX.Y.Z
+# majors only:
 gh release create vX.Y.Z --title vX.Y.Z --notes-file <(scripts/release-notes.sh X.Y.Z) --latest
 # fix an existing release's notes:
 gh release edit vX.Y.Z --notes-file <(scripts/release-notes.sh X.Y.Z)
