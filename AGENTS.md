@@ -72,3 +72,5 @@ This site follows the shared site standard (the `site-standard` skill: rule ids 
 Semver per the CHANGELOG policy; every version gets a tag and a GitHub release whose notes are its CHANGELOG block. Steps, including the commands cube runs (the sandbox can't push tags): [the release skill](.claude/skills/release/SKILL.md).
 
 **Commit convention:** `{Type}: {description}` — `Add` `Fix` `Update` `Redesign` `Refactor` `Docs` `Chore`.
+
+**Branches and PRs (V6):** a branch is `type/area-what`, lowercase with hyphens (`feat/series-picker`, `fix/menu-overlap`, `chore/standard-rollout`), with `type` one of `feat` `fix` `docs` `chore` `perf` `a11y` `refactor` `release`. One PR, one purpose; the PR title is `Type: what changed`. Delete the branch after merge.
