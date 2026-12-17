@@ -78,8 +78,9 @@ const pageCtx = createPublicPageContext({
 
 		<header class="site-header">
 			<nav class="nav" aria-label="Site navigation">
-				<a href="/" class="nav__title" aria-label={`${siteTitle} — home`}>
+				<a href="/" class="nav__title">
 					<span class="nav__glyph" aria-hidden="true" set:html={logo} />
+					<span class="visually-hidden">{siteTitle} — home</span>
 				</a>
 				<div class="nav__links">
 					{menu?.items.map((item) => (

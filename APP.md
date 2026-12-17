@@ -1,12 +1,28 @@
-# APP.md — architecture
+# APP.md — Outside the Boxplot
+
+Architecture and technical reference. Commands: [COMMANDS.md](COMMANDS.md). Deploy: [DEPLOY.md](DEPLOY.md).
+
+## Architecture at a glance
 
 Astro (server output) on Cloudflare Workers with the EmDash integration. Content lives in D1, media in R2, both bound in `wrangler.jsonc`. There is no build-time content step.
+
+## Stack
+
+| Part | What |
+|---|---|
+| Framework | Astro 7 (server output) + EmDash 1.7 |
+| Runtime | Cloudflare Workers (Paid), Node 24 for builds |
+| Data | D1 (content), R2 (media) |
+| Social images | `@cf-wasm/og` on the Worker |
+| CSS | One vanilla stylesheet, tokens in its first `:root` |
+| CI | `deploy.yml` on push to `main`; `check.yml` on pull requests; Dependabot monthly |
 
 ## Layout
 
 ```
 astro.config.mjs        Astro + EmDash (d1 + r2 bindings)
 wrangler.jsonc          Worker, D1, R2, cron, custom domain
+src/middleware.ts       Adds the security headers to every response (src/utils/headers.ts)
 src/worker.ts           Worker entry (EmDash handler + scheduled publishing)
 src/live.config.ts      EmDash content loader
 src/layouts/Base.astro  HTML shell: head, nav, footer

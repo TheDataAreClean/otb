@@ -221,8 +221,10 @@ a {
   text-decoration: none;
 }
 
-.nav__title:hover {
-  color: var(--color-accent-dark);
+@media (hover: hover) {
+  .nav__title:hover {
+    color: var(--color-accent-dark);
+  }
 }
 
 
@@ -250,9 +252,11 @@ a {
   text-decoration: none;
 }
 
-.nav__link:hover {
-  color: var(--color-accent-dark);
-  text-decoration: underline;
+@media (hover: hover) {
+  .nav__link:hover {
+    color: var(--color-accent-dark);
+    text-decoration: underline;
+  }
 }
 
 /* === Footer =============================================== */
@@ -268,9 +272,11 @@ a {
   text-decoration: none;
 }
 
-.site-footer a:hover {
-  color: var(--color-accent);
-  text-decoration: underline;
+@media (hover: hover) {
+  .site-footer a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
 }
 
 /* === Badges =============================================== */
@@ -321,9 +327,11 @@ a {
   border-bottom: 1px solid transparent;
 }
 
-.filter-link:hover {
-  color: var(--color-accent);
-  border-bottom-color: var(--color-accent);
+@media (hover: hover) {
+  .filter-link:hover {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
 }
 
 .filter-link--active {
@@ -370,8 +378,10 @@ a {
   line-height: var(--leading-snug);
 }
 
-.post-list__link:hover .post-list__title {
-  color: var(--color-accent);
+@media (hover: hover) {
+  .post-list__link:hover .post-list__title {
+    color: var(--color-accent);
+  }
 }
 
 .post-list__meta {
@@ -479,8 +489,10 @@ a {
   color: var(--color-accent);
 }
 
-.post__body a:hover {
-  color: var(--color-accent-dark);
+@media (hover: hover) {
+  .post__body a:hover {
+    color: var(--color-accent-dark);
+  }
 }
 
 /* Heading anchors (markdown-it-anchor): the heading text is the link */
@@ -490,9 +502,11 @@ a {
   text-decoration: none;
 }
 
-.post__body .header-anchor:hover {
-  color: var(--color-accent-dark);
-  text-decoration: underline;
+@media (hover: hover) {
+  .post__body .header-anchor:hover {
+    color: var(--color-accent-dark);
+    text-decoration: underline;
+  }
 }
 
 /* Section break: --- or *** in markdown draws a hand-drawn divider — the same
@@ -704,8 +718,10 @@ a {
   line-height: var(--leading-snug);
 }
 
-.post-nav__link:hover .post-nav__title {
-  color: var(--color-accent);
+@media (hover: hover) {
+  .post-nav__link:hover .post-nav__title {
+    color: var(--color-accent);
+  }
 }
 
 .category-more {
@@ -722,9 +738,11 @@ a {
   text-decoration: none;
 }
 
-.category-more__link:hover {
-  color: var(--color-accent-dark);
-  text-decoration: underline;
+@media (hover: hover) {
+  .category-more__link:hover {
+    color: var(--color-accent-dark);
+    text-decoration: underline;
+  }
 }
 
 /* === Box plot anatomy diagram ============================= */

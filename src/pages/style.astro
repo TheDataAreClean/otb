@@ -115,7 +115,7 @@ const slugify = (s: string) => s.toLowerCase().replace(/[^\w\s-]/g, "").trim().r
 			<aside class="margin-note" data-anchor="the words it is about"><p>On a wide screen this sits in the margin beside the paragraph. Below 1100px it becomes a tinted box in the flow of the text.</p></aside>
 			<p>A margin note is attached to the words it is about, so only those words are highlighted. Hover the highlight, or the note, and each lights up the other. Leave the phrase out and the note simply sits beside the paragraph that follows.</p>
 			<p>In the editor it is an HTML block, put directly before the paragraph it belongs to:</p>
-			<pre><code>&lt;aside class="margin-note" data-anchor="the words it is about"&gt;&lt;p&gt;The note.&lt;/p&gt;&lt;/aside&gt;</code></pre>
+			<pre tabindex="0"><code>&lt;aside class="margin-note" data-anchor="the words it is about"&gt;&lt;p&gt;The note.&lt;/p&gt;&lt;/aside&gt;</code></pre>
 			<p>If the phrase is not found in that paragraph, the note is left as it is and the script warns in the console.</p>
 
 			<h3 id="callouts"><a class="header-anchor" href="#callouts">Callouts</a></h3>
