@@ -6,6 +6,20 @@ Version bump policy: MAJOR = complete visual redesign or change in site concept;
 
 ## UNRELEASED
 
+## 2026-12-24 (v2.2.0)
+
+Categories and tags from the admin, and the site standard rollout.
+
+- Add: posts show their tags, and each tag has a page at `/tag/{slug}/`; tags go in the RSS
+- Add: a category created in the admin now gets its own page, filter link and badge (the site only knew the original four)
+- chore: `npm test` smoke-tests the pages, feed, sitemap and internal links, in the pull request check and before every deploy
+- chore: the deploy workflow type-checks and checks the Worker size before deploying, and requests the home page afterwards
+- a11y: `npm run check:a11y` scans six pages with axe at 1440 and 390 wide; it found and this fixes the home link's label (it now holds the visible text) and the keyboard-unreachable code sample on `/style/`
+- chore: every response from the Worker carries security headers (HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and a CSP that limits framing, `<base>`, plugins and form targets; scripts and styles are not restricted yet) from `src/middleware.ts` and `src/utils/headers.ts`
+- chore: `.github/workflows/backup.yml` exports the D1 database on the 2nd of every month into the private R2 bucket `otb-backups` (needs the API token to have D1 and R2 Edit access)
+- docs: the working rules are in `AGENTS.md`, the cross-tool convention; `CLAUDE.md` imports it (`@AGENTS.md`) and holds only Claude-specific notes
+- docs: the docs follow the site standard's shape: README (quickstart, layout, docs table), CLAUDE.md (quick facts, before you push, traps, triggers, constraints, standard, releases), COMMANDS.md (tasks, release, notes), APP.md (at a glance, stack), FUTURE.md refreshed; the pre-push checklist and release steps move to `.claude/skills/release/SKILL.md`
+- chore: pull requests are checked (typecheck, build, Worker size) by `.github/workflows/check.yml`; Dependabot opens one grouped npm PR and one Actions PR a month; Node is pinned to 24 in `.nvmrc` for both workflows; `.editorconfig` records the indent per file type
 - chore: `scripts/release-notes.sh` prints a version's changelog block, so every GitHub release uses the same notes
 
 ## 2026-12-08 (v2.1.0)

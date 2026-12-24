@@ -1,0 +1,47 @@
+name: Backup
+
+# Site standard B1: a monthly export of the D1 database (posts, pages, users,
+# settings) into the private `otb-backups` bucket. Media is already in R2
+# (`outside-the-boxplot-media`). Run by hand any time before a risky change.
+# The export holds account emails and session data and this repo is public,
+# so it goes to a private bucket, never to a workflow artifact.
+# Needs the CLOUDFLARE_API_TOKEN secret to have Edit access to D1 and R2.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 2 * *'
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+      - run: npm ci
+
+      # D1 cannot export virtual tables, so the search index (_emdash_fts_*,
+      # rebuilt by EmDash on its own) is left out and every other table is listed.
+      - name: Export database
+        run: |
+          tables="$(npx wrangler d1 execute outside-the-boxplot --remote --json --command \
+            "select name from sqlite_master where type='table' and name not like 'sqlite_%' and name not like '_cf_%' and name not like '_emdash_fts_%'" \
+            | jq -r '.[0].results[].name')"
+          args=""
+          for t in $tables; do args="$args --table $t"; done
+          npx wrangler d1 export outside-the-boxplot --remote $args --output "otb-$(date -u +%F).sql"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Store in the private bucket
+        run: |
+          f="$(ls otb-*.sql)"
+          test -s "$f"
+          npx wrangler r2 object put "otb-backups/d1/$f" --file "$f" --remote
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

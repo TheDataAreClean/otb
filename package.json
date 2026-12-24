@@ -1,6 +1,6 @@
 {
   "name": "outside-the-boxplot",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,10 @@
     "preview": "astro preview",
     "deploy": "astro build && wrangler deploy",
     "typecheck": "astro check",
-    "seed": "node scripts/build-seed.mjs"
+    "check:size": "scripts/check-worker-size.sh",
+    "check:a11y": "node scripts/check-a11y.mjs",
+    "seed": "node scripts/build-seed.mjs",
+    "test": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",
@@ -25,7 +28,9 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@cloudflare/workers-types": "^5.20261207.1",
+    "axe-core": "^4.14.1",
     "marked": "^18.4.1",
+    "playwright-core": "^1.66.0",
     "wrangler": "^4.171.1"
   },
   "emdash": {

@@ -1,0 +1,19 @@
+# Site standard R1: one grouped PR a month for npm packages and one for
+# GitHub Actions. EmDash and Astro move together; check the admin and a post
+# before merging a PR that bumps either.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

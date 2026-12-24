@@ -1,5 +1,5 @@
 ---
-import { categoryBySlug, ICONS } from "../utils/categories";
+import { categoryBySlug, DEFAULT_ICON, ICONS } from "../utils/categories";
 
 interface Props {
 	slug: string;
@@ -7,9 +7,9 @@ interface Props {
 }
 const { slug, label } = Astro.props;
 const text = label ?? categoryBySlug[slug]?.name ?? slug;
-const icon = ICONS[slug];
+const icon = ICONS[slug] ?? DEFAULT_ICON;
 ---
 
 <span class={`badge badge--${slug}`}>
-	{icon && <svg class="badge-icon" width="20" height="10" viewBox="0 0 20 10" fill="none" aria-hidden="true" set:html={icon} />}{text}
+	<svg class="badge-icon" width="20" height="10" viewBox="0 0 20 10" fill="none" aria-hidden="true" set:html={icon} />{text}
 </span>

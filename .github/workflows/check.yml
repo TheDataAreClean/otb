@@ -1,0 +1,26 @@
+name: Check
+
+# Site standard Q1: every pull request is built the way the deploy builds it,
+# without deploying, so a change is checked before it reaches main.
+on:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Smoke test
+        run: npm test
+      - run: npm run build
+        env:
+          SITE_URL: https://otb.thedataareclean.com
+      - name: Worker size
+        run: npm run check:size

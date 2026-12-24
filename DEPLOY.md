@@ -1,6 +1,6 @@
 # DEPLOY.md — Cloudflare
 
-Needs a Cloudflare account with the domain's DNS on it. Check Cloudflare's current pricing and limits for Workers, D1 and R2 before relying on the free plan. The Worker bundle is about 5.6 MiB gzipped (`npx wrangler deploy --dry-run` prints it), so confirm your plan's Worker size limit; the first deploy succeeded on this account.
+Needs a Cloudflare account with the domain's DNS on it. Check Cloudflare's current pricing and limits for Workers, D1 and R2 before relying on the free plan. The Worker bundle is about 6.2 MiB gzipped (`npm run check:size` prints it, and fails over 10 MiB), so confirm your plan's Worker size limit; the first deploy succeeded on this account.
 
 ## First deploy
 
@@ -12,7 +12,7 @@ Needs a Cloudflare account with the domain's DNS on it. Check Cloudflare's curre
 
 ## Continuous deploy
 
-`.github/workflows/deploy.yml` builds and deploys on every push to `main`. Add repo secrets `CLOUDFLARE_API_TOKEN` (a token with *Edit Cloudflare Workers* permission; if a deploy complains about D1, R2 or KV, add Edit permission for that product to the token) and `CLOUDFLARE_ACCOUNT_ID`. Content changes in the admin do not need a deploy; only code and `seed/` changes do, and the seed only runs at first setup.
+`.github/workflows/deploy.yml` type-checks, builds, checks the Worker size and deploys on every push to `main` (or by hand: Actions → Deploy to Cloudflare → Run workflow), then requests the home page until it answers 200. Merging a pull request is what deploys, so the pull request check has to be green first. Add repo secrets `CLOUDFLARE_API_TOKEN` (a token with *Edit Cloudflare Workers* permission; if a deploy complains about D1, R2 or KV, add Edit permission for that product to the token) and `CLOUDFLARE_ACCOUNT_ID`. Content changes in the admin do not need a deploy; only code and `seed/` changes do, and the seed only runs at first setup.
 
 ## Domain, passkeys and the staging flag
 
@@ -30,7 +30,7 @@ Each post gets one **Category** (Median, Box, Whisker, Outlier) and an **Excerpt
 
 ## Backups
 
-`npx wrangler d1 export outside-the-boxplot --remote --output backup.sql`, and `npx emdash export-seed` for the schema and content as a seed file.
+`.github/workflows/backup.yml` exports the D1 database on the 2nd of every month (and on demand: Actions → Backup → Run workflow) into the private R2 bucket `otb-backups` under `d1/`. The `CLOUDFLARE_API_TOKEN` secret needs Edit access to D1 and R2 for it. By hand: `npx wrangler d1 export outside-the-boxplot --remote --output backup.sql`. `npx emdash export-seed` gives the schema and content as a seed file. To restore into a local database: `npx wrangler d1 execute outside-the-boxplot --local --file backup.sql`.
 
 ## SEO and social defaults
 

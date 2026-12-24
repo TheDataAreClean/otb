@@ -1,5 +1,6 @@
-// The four categories. Keep in step with seed/seed.json (the taxonomy terms).
-// Their icons are in ICONS below.
+// Categories are managed in the admin. What's here is the extra for the original four (browse
+// label, icon) and their order; a category added in the admin gets the default icon and label.
+// Keep the four in step with seed/base.json.
 export const SITE_TITLE = "Outside the Boxplot";
 
 // Box-plot icons (viewBox 0 0 20 10), drawn in currentColor. Used by Badge.astro and the social images.
@@ -18,6 +19,9 @@ export const categories = [
 ] as const;
 
 export const categoryBySlug = Object.fromEntries(categories.map((c) => [c.slug, c]));
+
+/** For a category added in the admin: a plain box. */
+export const DEFAULT_ICON = `<rect x="2" y="1" width="16" height="8" stroke="currentColor" stroke-width="1.5" fill="none"/>`;
 
 export const DIVIDERS = [
 	"M 0,4 C 90,2 230,6 390,3 C 510,2 610,5 680,4",

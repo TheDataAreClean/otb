@@ -13,6 +13,7 @@ export const GET: APIRoute = async ({ params, url }) => {
 		{
 			title: post.data.title,
 			category: post.data.terms?.category?.[0]?.slug,
+			categoryName: post.data.terms?.category?.[0]?.label,
 			date: date ? formatDate(date) : undefined,
 			size: 62,
 		},

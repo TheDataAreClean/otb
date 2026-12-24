@@ -1,12 +1,28 @@
-# APP.md — architecture
+# APP.md — Outside the Boxplot
+
+Architecture and technical reference. Commands: [COMMANDS.md](COMMANDS.md). Deploy: [DEPLOY.md](DEPLOY.md).
+
+## Architecture at a glance
 
 Astro (server output) on Cloudflare Workers with the EmDash integration. Content lives in D1, media in R2, both bound in `wrangler.jsonc`. There is no build-time content step.
+
+## Stack
+
+| Part | What |
+|---|---|
+| Framework | Astro 7 (server output) + EmDash 1.7 |
+| Runtime | Cloudflare Workers (Paid), Node 24 for builds |
+| Data | D1 (content), R2 (media) |
+| Social images | `@cf-wasm/og` on the Worker |
+| CSS | One vanilla stylesheet, tokens in its first `:root` |
+| CI | `deploy.yml` on push to `main`; `check.yml` on pull requests; Dependabot monthly |
 
 ## Layout
 
 ```
 astro.config.mjs        Astro + EmDash (d1 + r2 bindings)
 wrangler.jsonc          Worker, D1, R2, cron, custom domain
+src/middleware.ts       Adds the security headers to every response (src/utils/headers.ts)
 src/worker.ts           Worker entry (EmDash handler + scheduled publishing)
 src/live.config.ts      EmDash content loader
 src/layouts/Base.astro  HTML shell: head, nav, footer
@@ -28,11 +44,11 @@ scripts/build-seed.mjs  Builds seed.json
 
 ## URLs
 
-`/` list · `/category/{slug}/` · `/posts/{slug}/` · `/{slug}/` for pages (`/about/`, `/reference/`) · `/style/` (design tokens, read from the CSS, noindex, not in the nav) · `/rss.xml` (RSS 2.0, full post text; `/feed.xml` redirects to it) · `/sitemap.xml` and `/robots.txt` from EmDash · `/_emdash/admin` (`/admin` redirects to it).
+`/` list · `/category/{slug}/` · `/tag/{slug}/` · `/posts/{slug}/` · `/{slug}/` for pages (`/about/`, `/reference/`) · `/style/` (design tokens, read from the CSS, noindex, not in the nav) · `/rss.xml` (RSS 2.0, full post text; `/feed.xml` redirects to it) · `/sitemap.xml` and `/robots.txt` from EmDash · `/_emdash/admin` (`/admin` redirects to it).
 
 ## Categories
 
-`median`, `box`, `whisker`, `outlier` are terms of the `category` taxonomy (a post's first term). Defined in two places that must agree: `seed/base.json` and `src/utils/categories.ts` (names, descriptions, browse labels, icons). Badges and social images both read the icons from `categories.ts`.
+Categories and tags are the `category` and `tag` taxonomies, managed in the admin (**Categories** and **Tags** in the menu) and set on a post under **Taxonomies** in the editor sidebar, which appears once the post has been saved. A post shows its first category as a badge and all its tags under the text; each category and tag has its own page, and both go in the RSS as `<category>`. `median`, `box`, `whisker` and `outlier` also have an icon, a browse label and a fixed order in `src/utils/categories.ts`; a category added in the admin gets a plain box icon.
 
 ## Content features
 
