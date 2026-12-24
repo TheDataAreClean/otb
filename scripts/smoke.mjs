@@ -30,7 +30,10 @@ function wellFormed(xml) {
 try {
 	for (let i = 0; ; i++) {
 		try { await get('/_emdash/api/setup/dev-bypass?redirect=/'); break; }
-		catch (e) { if (i >= 60) throw e; await new Promise((r) => setTimeout(r, 2000)); }
+		catch (e) {
+			if (server.exitCode !== null) throw new Error('the dev server did not start: stop one already running here (`npx astro dev stop`)');
+			if (i >= 60) throw e; await new Promise((r) => setTimeout(r, 2000));
+		}
 	}
 	const links = new Set(['/', '/about/', '/reference/', '/style/', '/category/median/']);
 	const seen = new Set();
