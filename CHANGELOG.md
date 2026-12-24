@@ -6,6 +6,13 @@ Version bump policy: MAJOR = complete visual redesign or change in site concept;
 
 ## UNRELEASED
 
+## 2026-12-24 (v2.2.0)
+
+Categories and tags from the admin, and the site standard rollout.
+
+- Add: posts show their tags, and each tag has a page at `/tag/{slug}/`; tags go in the RSS
+- Add: a category created in the admin now gets its own page, filter link and badge (the site only knew the original four)
+- chore: `npm test` smoke-tests the pages, feed, sitemap and internal links, in the pull request check and before every deploy
 - chore: the deploy workflow type-checks and checks the Worker size before deploying, and requests the home page afterwards
 - a11y: `npm run check:a11y` scans six pages with axe at 1440 and 390 wide; it found and this fixes the home link's label (it now holds the visible text) and the keyboard-unreachable code sample on `/style/`
 - chore: every response from the Worker carries security headers (HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and a CSP that limits framing, `<base>`, plugins and form targets; scripts and styles are not restricted yet) from `src/middleware.ts` and `src/utils/headers.ts`

@@ -25,7 +25,7 @@ export const GET: APIRoute = async ({ site, url }) => {
 	const items = published
 		.map((post) => {
 			const postUrl = new URL(`/posts/${post.id}/`, siteUrl).href;
-			const category = post.data.terms?.category?.[0];
+			const terms = [...(post.data.terms?.category ?? []).slice(0, 1), ...(post.data.terms?.tag ?? [])];
 			const body = portableTextToHtml(post.data.content, origin);
 			return [
 				"    <item>",
@@ -33,7 +33,7 @@ export const GET: APIRoute = async ({ site, url }) => {
 				`      <link>${postUrl}</link>`,
 				`      <guid isPermaLink="true">${postUrl}</guid>`,
 				`      <pubDate>${post.data.publishedAt!.toUTCString()}</pubDate>`,
-				category ? `      <category>${escapeXml(category.label)}</category>` : null,
+				...terms.map((t) => `      <category>${escapeXml(t.label)}</category>`),
 				`      <description>${escapeXml(post.data.excerpt || "")}</description>`,
 				body ? `      <content:encoded>${cdata(body)}</content:encoded>` : null,
 				"    </item>",

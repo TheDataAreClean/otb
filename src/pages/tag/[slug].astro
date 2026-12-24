@@ -1,0 +1,29 @@
+---
+import { getCategories } from "../../utils/taxonomy";
+import { getEmDashCollection, getTerm, decodeSlug } from "emdash";
+import Base from "../../layouts/Base.astro";
+import FilterNav from "../../components/FilterNav.astro";
+import PostList from "../../components/PostList.astro";
+
+const slug = decodeSlug(Astro.params.slug);
+const tag = slug ? await getTerm("tag", slug) : null;
+if (!tag) return Astro.rewrite("/404");
+
+const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
+	where: { tag: tag.slug },
+	orderBy: { published_at: "desc" },
+	limit: 100,
+});
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+// the filter row lists the admin's categories, so a change there refreshes this page
+const { cacheHint: navHint } = await getCategories();
+if (Astro.cache?.enabled) Astro.cache.set(navHint);
+---
+
+<Base title={`Tagged ${tag.label}`} description={tag.description || `Posts tagged ${tag.label}.`}>
+	<section class="home">
+		<FilterNav active="tag" />
+		<h1 class="category-heading">Tagged: {tag.label}</h1>
+		<PostList posts={posts} />
+	</section>
+</Base>

@@ -13,6 +13,7 @@ All runnable commands. Source: `package.json` and `scripts/`.
 | Production build into `dist/` | `npm run build` |
 | Preview the build | `npm run preview` |
 | Type check | `npm run typecheck` |
+| Smoke test (pages answer, feed and sitemap parse, internal links resolve; starts its own dev server, so stop yours first) | `npm test` |
 | Worker size (fails over 10 MiB gzipped, Workers Paid) | `npm run check:size` |
 | Accessibility scan (axe, 6 pages at 1440 and 390; the dev server running; `CHROMIUM_PATH` if Playwright's browser isn't installed) | `npm run check:a11y` |
 | Rebuild `seed/seed.json` from `seed/base.json` and `seed/content/*.md` | `npm run seed` |

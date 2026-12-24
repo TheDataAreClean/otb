@@ -16,7 +16,7 @@ Operating manual for AI agents and contributors (Claude Code reads it through CL
 
 ## Before you push
 
-- `npm run typecheck`, `npm run build` and `npm run check:size` pass (the pull request check runs all three)
+- `npm run typecheck`, `npm test`, `npm run build` and `npm run check:size` pass (the pull request check runs all four)
 - With the dev server running, `npm run check:a11y` finds no violations (CI can't run it)
 - `npm run dev`: home, a category, a post, /about/, /reference/, /style/, /rss.xml and the 404 render
 - `npx emdash seed --validate seed/seed.json` passes if the seed changed
@@ -29,7 +29,7 @@ The full checklist is in [the release skill](.claude/skills/release/SKILL.md).
 
 - **Seed runs once.** `seed/seed.json` is applied by the first-run wizard only. Editing it changes nothing on the live site; use the admin (or add a migration of your own).
 - **`seed/seed.json` is generated** — edit `seed/base.json` or `seed/content/*.md`, then `npm run seed`.
-- **Categories** live in `seed/base.json` and `src/utils/categories.ts` (names, descriptions, icons). Change both together.
+- **Categories and tags** are managed in the admin. `seed/base.json` and `src/utils/categories.ts` carry the original four (browse labels, icons, order): change both together.
 - **Never change `wrangler.jsonc` names** (D1, R2) after the first deploy; that points the site at a new empty database.
 - **Tokens live in the first `:root` block** of `src/styles/styles.css`. Hex values belong there only. `/style/` parses that block and fails the build on any line that isn't `--name: value; /* note */` or a `/* — Group — */` comment.
 - **Callouts, margin notes** are HTML blocks; the **section break** is the `break` block overridden in `Break.astro`. HTML is sanitized — stick to `div`, `aside`, `class`, `data-*`.
@@ -63,7 +63,7 @@ The full checklist is in [the release skill](.claude/skills/release/SKILL.md).
 
 This site follows the shared site standard (the `site-standard` skill: rule ids D, T, C, U, P, A, S, Q, R, V, B, Y). Opt-outs:
 
-- None yet.
+- **S4:** no `npm audit` gate in CI: the high advisories in `domutils` and `parse5` (through EmDash and its packages) have no fix.
 
 ---
 

@@ -1,4 +1,5 @@
 ---
+import { getCategories } from "../utils/taxonomy";
 import { getEmDashCollection } from "emdash";
 import Base from "../layouts/Base.astro";
 import FilterNav from "../components/FilterNav.astro";
@@ -9,6 +10,9 @@ const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
 	limit: 100,
 });
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+// the filter row lists the admin's categories, so a change there refreshes this page
+const { cacheHint: navHint } = await getCategories();
+if (Astro.cache?.enabled) Astro.cache.set(navHint);
 ---
 
 <Base title="Outside the Boxplot">

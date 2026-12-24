@@ -17,6 +17,8 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npm run typecheck
+      - name: Smoke test
+        run: npm test
       - run: npm run build
         env:
           SITE_URL: https://otb.thedataareclean.com

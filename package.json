@@ -1,6 +1,6 @@
 {
   "name": "outside-the-boxplot",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,7 +11,8 @@
     "typecheck": "astro check",
     "check:size": "scripts/check-worker-size.sh",
     "check:a11y": "node scripts/check-a11y.mjs",
-    "seed": "node scripts/build-seed.mjs"
+    "seed": "node scripts/build-seed.mjs",
+    "test": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",

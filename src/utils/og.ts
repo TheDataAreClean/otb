@@ -3,7 +3,7 @@
 // self-hosted IBM Plex woff files in public/fonts.
 import { ImageResponse } from "@cf-wasm/og/workerd";
 import logoSvg from "../../public/images/logo.svg?raw";
-import { categoryBySlug, DIVIDERS, ICONS } from "./categories";
+import { DEFAULT_ICON, DIVIDERS, ICONS } from "./categories";
 import { color } from "./tokens";
 
 export const OG_FALLBACK = "/images/og-default.png";
@@ -14,6 +14,8 @@ export interface OgCard {
 	subtitle?: string;
 	/** Category slug: draws the badge */
 	category?: string;
+	/** The category's name, as set in the admin */
+	categoryName?: string;
 	/** Date line, set next to the badge (article images) */
 	date?: string;
 	/** Title size to start from; it shrinks to fit */
@@ -95,7 +97,7 @@ export async function renderOg(card: OgCard, origin: string): Promise<Response> 
 		`<svg xmlns="http://www.w3.org/2000/svg" width="1008" height="10" viewBox="0 0 680 10" preserveAspectRatio="none"><path d="${DIVIDERS[0]}" fill="none" stroke="${divider}" stroke-width="1.5" stroke-linecap="round"/></svg>`,
 	);
 
-	const cat = card.category ? categoryBySlug[card.category] : undefined;
+	const cat = card.category ? { icon: ICONS[card.category] ?? DEFAULT_ICON, name: card.categoryName ?? card.category } : undefined;
 	const badge = cat
 		? el(
 				"div",
@@ -117,7 +119,7 @@ export async function renderOg(card: OgCard, origin: string): Promise<Response> 
 					el("img", { marginRight: 8 }, undefined, {
 						width: 48,
 						height: 24,
-						src: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="24" viewBox="0 0 20 10" color="${accentDark}">${ICONS[cat.slug].replaceAll("currentColor", accentDark)}</svg>`),
+						src: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="24" viewBox="0 0 20 10" color="${accentDark}">${cat.icon.replaceAll("currentColor", accentDark)}</svg>`),
 					}),
 					el("div", {}, cat.name),
 				],

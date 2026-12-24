@@ -294,19 +294,13 @@ a {
   text-transform: uppercase;
   vertical-align: middle;
   line-height: 1;
+  background: var(--color-accent-pale);
+  color: var(--color-accent-dark);  /* 5.4:1 on accent-pale — AA */
 }
 
 .badge-icon {
   display: block;
   flex-shrink: 0;
-}
-
-.badge--median,
-.badge--box,
-.badge--whisker,
-.badge--outlier {
-  background: var(--color-accent-pale);
-  color: var(--color-accent-dark);  /* 5.4:1 on accent-pale — AA */
 }
 
 /* === Category filter nav ================================== */
@@ -721,6 +715,28 @@ a {
 @media (hover: hover) {
   .post-nav__link:hover .post-nav__title {
     color: var(--color-accent);
+  }
+}
+
+.post__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  list-style: none;
+  padding: 0;
+  margin-bottom: var(--space-7);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+}
+
+.post__tags a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+@media (hover: hover) {
+  .post__tags a:hover {
+    color: var(--color-accent-dark);
   }
 }
 

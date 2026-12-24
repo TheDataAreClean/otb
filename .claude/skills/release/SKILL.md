@@ -7,6 +7,7 @@ description: Pre-push checklist and release workflow (version bump, changelog, t
 
 ### Build
 - [ ] `npm run typecheck` — 0 errors
+- [ ] `npm test` — smoke test passes (stop the dev server first)
 - [ ] `npm run build` succeeds
 - [ ] `npm run check:size` — the Worker stays under 10 MiB gzipped
 - [ ] `npx emdash seed --validate seed/seed.json` passes, if the seed changed

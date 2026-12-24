@@ -1,10 +1,11 @@
 ---
-import { categories } from "../utils/categories";
+import { getCategories } from "../utils/taxonomy";
 
 interface Props {
 	active?: string;
 }
 const { active } = Astro.props;
+const { categories } = await getCategories();
 ---
 
 <nav class="filter-nav" aria-label="Filter by category">

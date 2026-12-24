@@ -16,6 +16,7 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const seo = await entrySeo(post, Astro.url);
 
 const category = post.data.terms?.category?.[0];
+const tags = post.data.terms?.tag ?? [];
 const browse = category ? categoryBySlug[category.slug]?.browse ?? `More ${category.label} posts` : "";
 
 // Newer / older neighbours: one small query each, not the whole collection
@@ -51,6 +52,14 @@ const [newer, older] = await Promise.all([neighbour({ gt: published! }, "asc"), 
 		<Body value={post.data.content} />
 
 		<footer class="post__footer">
+			{tags.length > 0 && (
+				<ul class="post__tags" aria-label="Tags">
+					{tags.map((t) => (
+						<li><a href={`/tag/${t.slug}/`}>{t.label}</a></li>
+					))}
+				</ul>
+			)}
+
 			<nav class="post-nav" aria-label="More posts">
 				{newer ? (
 					<a href={`/posts/${newer.id}/`} class="post-nav__link">

@@ -1,11 +1,11 @@
 import type { APIRoute } from "astro";
-import { categoryBySlug } from "../../../utils/categories";
+import { getTerm } from "emdash";
 import { ogResponse, OG_FALLBACK } from "../../../utils/og";
 
 export const prerender = false;
 
 export const GET: APIRoute = async ({ params, url }) => {
-	const c = categoryBySlug[params.slug ?? ""];
+	const c = params.slug ? await getTerm("category", params.slug) : null;
 	if (!c) return Response.redirect(new URL(OG_FALLBACK, url.origin).href, 302);
-	return ogResponse({ title: c.name, subtitle: c.description, category: c.slug }, url.origin);
+	return ogResponse({ title: c.label, subtitle: c.description, category: c.slug, categoryName: c.label }, url.origin);
 };
